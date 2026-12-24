@@ -1,0 +1,42 @@
+---
+import Filters from '../../components/Filters.astro';
+import Base from '../../layouts/Base.astro';
+import { byMonth, countTopics, fullDate, getPosts, minutes, url } from '../../lib/site';
+
+const posts = await getPosts();
+const kinds = [...new Set(posts.map((post) => post.data.kind))];
+---
+
+<Base title="Writing" section="writing">
+  <h1 class="hidden-title">Writing</h1>
+  <div data-list="posts" data-index={url('/search.json')} data-keep-url>
+    <Filters label="Search writing" kinds={kinds} topics={countTopics(posts)} only="Saved" />
+    {
+      byMonth(posts).map((month) => (
+        <section data-month>
+          <h2 class="group">{month.label}</h2>
+          {month.items.map((post) => (
+            <article class="entry" data-entry={`writing/${post.id}`} data-kind={post.data.kind} data-topics={post.data.topics.join('|')}>
+              <div>
+                <h3>
+                  <a href={url(`/writing/${post.id}/`)}>{post.data.title}</a>
+                </h3>
+                <p class="meta">
+                  <span>{post.data.kind}</span>
+                  <time datetime={post.data.date}>{fullDate(post.data.date)}</time>
+                  <span>{minutes(post.body)} min</span>
+                  <span>{post.data.topics.join(', ')}</span>
+                </p>
+              </div>
+              <div class="actions" data-needs-js>
+                <button type="button" class="quiet" data-save={`writing/${post.id}`} data-on="Saved" data-off="Save" aria-label={`Save ${post.data.title}`}>
+                  Save
+                </button>
+              </div>
+            </article>
+          ))}
+        </section>
+      ))
+    }
+  </div>
+</Base>

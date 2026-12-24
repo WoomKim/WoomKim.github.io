@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import { getPapers, getPosts, getProjects, url } from '../lib/site';
+
+const [projects, papers, posts] = await Promise.all([getProjects(), getPapers(), getPosts()]);
+---
+
+<Base title="Code" section="code">
+  <h1 class="hidden-title">Code</h1>
+  {
+    projects.map(({ id, data }) => (
+      <article class="entry" id={id}>
+        <div>
+          <h2 class="rest">
+            <b>{data.name}</b> {data.does}
+          </h2>
+          <p class="meta">
+            <b>{data.stack.join(', ')}</b>
+          </p>
+          <div class="actions">
+            {data.repo && <a href={data.repo}>Source</a>}
+            {data.demo && <a href={url(data.demo)}>Try it</a>}
+            {papers
+              .filter((paper) => paper.data.project?.id === id)
+              .map((paper) => (
+                <a href={url(`/research/#${paper.id}`)}>Paper</a>
+              ))}
+            {posts
+              .filter((post) => post.data.project?.id === id)
+              .map((post) => (
+                <a href={url(`/writing/${post.id}/`)}>{post.data.kind === 'Project' ? 'How it was made' : post.data.kind}</a>
+              ))}
+          </div>
+        </div>
+      </article>
+    ))
+  }
+</Base>
+
+<style>
+  h2 b {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .entry {
+    padding: 18px 0;
+  }
+</style>

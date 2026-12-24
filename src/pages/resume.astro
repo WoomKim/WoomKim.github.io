@@ -1,0 +1,57 @@
+---
+import { getCollection } from 'astro:content';
+import site from '../../site.config.mjs';
+import Base from '../layouts/Base.astro';
+
+const sections = (await getCollection('resume')).sort((a, b) => a.data.order - b.data.order);
+const contact = [site.email, site.github, site.scholar].filter(Boolean).join(', ');
+---
+
+<Base title="Résumé" section="resume">
+  <h1 class="hidden-title">Résumé</h1>
+  <div class="print-only">
+    <p class="name">{site.name}</p>
+    <p>{contact}</p>
+  </div>
+  <div class="actions" data-needs-js>
+    <button type="button" class="save" data-print>Save as PDF</button>
+  </div>
+  {
+    sections.map(({ data }) => (
+      <section>
+        <h2 class="group">{data.heading}</h2>
+        {data.items.map((item) => (
+          <article class="entry">
+            <div>
+              <h3>{item.title}</h3>
+              <p class="meta">
+                {item.when && <span>{item.when}</span>}
+                {item.detail && <span>{item.detail}</span>}
+              </p>
+            </div>
+          </article>
+        ))}
+      </section>
+    ))
+  }
+</Base>
+
+<style>
+  .print-only {
+    display: none;
+  }
+
+  .name {
+    font-size: 22pt;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .save {
+    color: var(--mint) !important;
+  }
+
+  .entry h3 {
+    font-size: clamp(22px, 2.4vw, 31px);
+  }
+</style>

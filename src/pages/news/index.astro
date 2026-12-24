@@ -1,0 +1,76 @@
+---
+import Filters from '../../components/Filters.astro';
+import Base from '../../layouts/Base.astro';
+import { byMonth, countTopics, fullDate, getNews, hasPage, hostName, newsHref } from '../../lib/site';
+
+const news = await getNews();
+const kinds = [...new Set(news.map((item) => item.data.kind))];
+---
+
+<Base title="News" section="news" description="Articles and papers worth a second look, with a note on what to check later.">
+  <h1 class="hidden-title">News</h1>
+  <div data-list="items" data-keep-url>
+    <Filters label="Search news" kinds={kinds} topics={countTopics(news)} only="To revisit" />
+    {
+      byMonth(news).map((month) => (
+        <section data-month>
+          <h2 class="group">{month.label}</h2>
+          {month.items.map((item) => (
+            <article
+              class="entry"
+              data-entry={`news/${item.id}`}
+              data-kind={item.data.kind}
+              data-topics={item.data.topics.join('|')}
+              data-revisit={item.data.revisit}
+            >
+              <div>
+                <h3>
+                  <a href={newsHref(item)}>{item.data.title}</a>
+                </h3>
+                <p class="meta">
+                  <span>{item.data.kind === 'Link' && item.data.source ? hostName(item.data.source) : item.data.kind}</span>
+                  <time datetime={item.data.date}>{fullDate(item.data.date)}</time>
+                  {item.data.auto && <b>Collected automatically</b>}
+                  {item.data.note && <span>{item.data.note}</span>}
+                  {hasPage(item) && item.data.kind === 'Link' && item.data.source && <a href={item.data.source}>Original</a>}
+                </p>
+              </div>
+              <div class="actions">
+                {item.data.revisit ? (
+                  <span class="when" data-due={item.data.revisit}>
+                    Look again {fullDate(item.data.revisit)}
+                  </span>
+                ) : (
+                  <button
+                    type="button"
+                    class="quiet"
+                    data-needs-js
+                    data-save={`news/${item.id}`}
+                    data-on="On the list"
+                    data-off="Revisit"
+                    aria-label={`Revisit ${item.data.title}`}
+                  >
+                    Revisit
+                  </button>
+                )}
+              </div>
+            </article>
+          ))}
+        </section>
+      ))
+    }
+  </div>
+</Base>
+
+<style>
+  .when {
+    color: var(--mint);
+    font-size: 17px;
+  }
+
+  @media (max-width: 760px) {
+    .entry {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

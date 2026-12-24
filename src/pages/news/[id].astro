@@ -1,0 +1,85 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { fullDate, getNews, hasPage, hostName, type News } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const news = await getNews();
+  return news.filter((item) => hasPage(item) || !item.data.source).map((item) => ({ params: { id: item.id }, props: { item } }));
+}
+
+interface Props {
+  item: News;
+}
+
+const { item } = Astro.props;
+const { Content } = await render(item);
+---
+
+<Base title={item.data.title} description={item.data.note || undefined} section="news" article>
+  <article>
+    <p class="meta">
+      <b>{item.data.auto ? 'Collected automatically' : item.data.kind}</b>
+      <time datetime={item.data.date}>{fullDate(item.data.date)}</time>
+      <span>{item.data.topics.join(', ')}</span>
+      {item.data.revisit && <b data-due={item.data.revisit}>Look again {fullDate(item.data.revisit)}</b>}
+    </p>
+    <h1>{item.data.title}</h1>
+    {item.data.note && <p class="note">{item.data.note}</p>}
+    <div class="actions">
+      {item.data.source && <a class="go" href={item.data.source}>Read the original at {hostName(item.data.source)}</a>}
+    </div>
+    <div class="prose"><Content /></div>
+  </article>
+</Base>
+
+<style>
+  h1 {
+    max-width: 17em;
+    margin: 12px 0 10px;
+    color: var(--ink);
+    font-size: clamp(32px, 4.2vw, 54px);
+    line-height: 1.18;
+    font-weight: 600;
+    letter-spacing: -0.032em;
+    text-wrap: balance;
+  }
+
+  .note {
+    max-width: 34em;
+    font-size: 21px;
+  }
+
+  .prose {
+    max-width: 40em;
+    padding-top: 26px;
+    color: #9da3af;
+    font-size: 19px;
+    line-height: 1.75;
+  }
+
+  .prose :global(:is(p, ul, ol)) {
+    margin: 0 0 22px;
+  }
+
+  .prose :global(:is(ul, ol)) {
+    padding-left: 1.3em;
+    list-style: revert;
+  }
+
+  .prose :global(li) {
+    padding-bottom: 8px;
+  }
+
+  .prose :global(strong) {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .prose :global(a) {
+    color: var(--mint);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+    text-decoration-thickness: 1px;
+  }
+</style>

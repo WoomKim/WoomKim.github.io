@@ -1,0 +1,5 @@
+[
+  { "id": "first", "date": "2026-12-01", "text": "the news you want people to see first goes here" },
+  { "id": "award", "date": "2026-10-01", "text": "a competition or an award goes here" },
+  { "id": "lab", "date": "2026-01-01", "text": "I joined SecAI Lab as an undergraduate researcher" }
+]

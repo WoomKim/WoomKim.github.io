@@ -1,0 +1,91 @@
+---
+import site from '../../site.config.mjs';
+import Base from '../layouts/Base.astro';
+import { getPaperGroups, getPosts, url } from '../lib/site';
+
+const groups = await getPaperGroups();
+const posts = await getPosts();
+const notesFor = (id: string) => posts.filter((post) => post.data.paper?.id === id);
+---
+
+<Base title="Research" section="research">
+  <h1 class="hidden-title">Research</h1>
+  {
+    groups.map((group) => (
+      <section>
+        <h2 class="group">{group.label}</h2>
+        {group.items.map(({ id, data }) => (
+          <article class="entry" id={id}>
+            <div>
+              <h3>{data.title}</h3>
+              <p class="meta">
+                <b>{[data.status !== 'Published' && data.status, data.venue].filter(Boolean).join(', ') || data.year}</b>
+                <span>
+                  {data.authors.map((author, i) => (
+                    <>
+                      {i > 0 && ', '}
+                      {author === site.name ? <strong>{author}</strong> : author}
+                    </>
+                  ))}
+                </span>
+              </p>
+              <div class="actions">
+                {data.pdf && <a href={url(data.pdf)}>PDF</a>}
+                {data.slides && <a href={url(data.slides)}>Slides</a>}
+                {data.project && <a href={url(`/code/#${data.project.id}`)}>Code</a>}
+                {notesFor(id).map((post) => (
+                  <a href={url(`/writing/${post.id}/`)}>{post.data.kind === 'Paper note' ? 'Notes' : post.data.kind}</a>
+                ))}
+                {data.bibtex && (
+                  <button type="button" data-copy={data.bibtex} data-needs-js>
+                    Copy BibTeX
+                  </button>
+                )}
+              </div>
+              {data.abstract && (
+                <details>
+                  <summary>Abstract</summary>
+                  <p>{data.abstract}</p>
+                </details>
+              )}
+            </div>
+          </article>
+        ))}
+      </section>
+    ))
+  }
+</Base>
+
+<style>
+  strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  details {
+    max-width: 44em;
+    color: var(--soft);
+  }
+
+  summary {
+    display: inline-block;
+    padding: 6px 0;
+    color: var(--ink);
+    font-size: 17px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  summary::after {
+    content: ' +';
+    color: var(--dim);
+  }
+
+  details[open] summary::after {
+    content: ' −';
+  }
+
+  details p {
+    padding-bottom: 10px;
+  }
+</style>

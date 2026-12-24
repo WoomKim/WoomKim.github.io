@@ -1,0 +1,277 @@
+:root {
+  --bg: #0e0f12;
+  --panel: #1d2027;
+  --line: #363a44;
+  --dim: #7c828e;
+  --soft: #a4aab6;
+  --ink: #ffffff;
+  --mint: #8effc9;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 52px clamp(22px, 6.9vw, 88px) 36px;
+  background: var(--bg);
+  color: var(--dim);
+  font: 400 18px/1.6 'Instrument Sans Variable', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', system-ui, sans-serif;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+figure {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.14em;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.hidden-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The menu is a sentence. */
+.menu {
+  max-width: 34em;
+  padding-bottom: 34px;
+  font-size: clamp(23px, 2.6vw, 33px);
+  line-height: 1.5;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.menu a[aria-current] {
+  color: var(--mint);
+}
+
+.group {
+  padding: 30px 0 4px;
+  color: var(--mint);
+  font-size: 18px;
+  line-height: 1.6;
+  font-weight: 600;
+}
+
+/* One line of the archive. */
+.entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 28px;
+  align-items: center;
+  padding: 13px 0;
+}
+
+.entry h2,
+.entry h3 {
+  font-size: clamp(24px, 3vw, 38px);
+  line-height: 1.28;
+  font-weight: 600;
+  letter-spacing: -0.028em;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.entry .rest {
+  color: var(--dim);
+}
+
+.entry.off :is(h2, h3, h3 a, h2 a) {
+  color: #666c78;
+}
+
+.entry[hidden] {
+  display: none;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  font-size: 16px;
+  color: #9298a4;
+}
+
+.meta b {
+  color: var(--mint);
+  font-weight: 500;
+}
+
+.meta a {
+  color: inherit;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 22px;
+  align-items: baseline;
+}
+
+.actions :is(a, button, summary) {
+  min-height: 44px;
+  padding: 9px 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-size: 17px;
+  line-height: 26px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.actions button:hover,
+.actions summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.actions button[aria-pressed='true'],
+.actions a.go {
+  color: var(--mint);
+}
+
+.quiet {
+  color: var(--soft) !important;
+}
+
+.site-foot {
+  margin-top: auto;
+  padding-top: 56px;
+}
+
+.site-foot > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 28px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 16px;
+}
+
+.site-foot nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+}
+
+.site-foot a {
+  padding: 9px 0;
+  color: var(--soft);
+}
+
+@media (max-width: 760px) {
+  body {
+    padding-top: 30px;
+  }
+
+  .menu {
+    padding-bottom: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  .entry :is(h2, h3, a),
+  .words a {
+    transition: color 0.18s ease;
+  }
+}
+
+@media print {
+  :root {
+    --bg: #fff;
+    --line: #bbb;
+    --dim: #333;
+    --soft: #333;
+    --ink: #000;
+    --mint: #000;
+    color-scheme: light;
+  }
+
+  body {
+    padding: 0;
+    font-size: 11pt;
+  }
+
+  .menu,
+  .site-foot,
+  .actions {
+    display: none;
+  }
+
+  .group {
+    padding-top: 14pt;
+    font-size: 11pt;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .entry {
+    padding: 5pt 0;
+    break-inside: avoid;
+  }
+
+  .entry :is(h2, h3) {
+    font-size: 13pt;
+  }
+
+  .meta {
+    font-size: 10.5pt;
+    color: #333;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+}

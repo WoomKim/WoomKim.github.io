@@ -1,0 +1,31 @@
+[
+  {
+    "id": "representative-research",
+    "title": "Title of your main research goes here",
+    "authors": ["Woomin Kim", "Coauthors"],
+    "status": "In progress",
+    "year": 2026,
+    "abstract": "Three or four sentences: what you wondered about, how you checked it, and what you learned. You can also paste the abstract as it is.",
+    "project": "main-project"
+  },
+  {
+    "id": "second-research",
+    "title": "Title of a second piece of research",
+    "authors": ["Coauthors", "Woomin Kim"],
+    "status": "Submitted",
+    "year": 2026,
+    "abstract": "Three or four sentences: what you wondered about, how you checked it, and what you learned."
+  },
+  {
+    "id": "published-paper",
+    "title": "Title of a published paper",
+    "authors": ["Woomin Kim", "Coauthors"],
+    "status": "Published",
+    "year": 2026,
+    "venue": "Name of the venue, 2026",
+    "abstract": "Three or four sentences: what you wondered about, how you checked it, and what you learned.",
+    "pdf": "https://example.com/paper.pdf",
+    "slides": "https://example.com/slides.pdf",
+    "bibtex": "@inproceedings{kim2026sample,\n  title={Title of a published paper},\n  author={Kim, Woomin and Coauthors},\n  year={2026}\n}"
+  }
+]

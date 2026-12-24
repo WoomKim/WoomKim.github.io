@@ -1,0 +1,17 @@
+[
+  { "id": "education", "order": 1, "heading": "Education", "items": [
+    { "title": "Computer Science and Engineering, Sungkyunkwan University", "when": "Undergraduate, in progress", "detail": "Going on to the graduate program of the same department through the combined bachelor’s and master’s track" }
+  ] },
+  { "id": "research", "order": 2, "heading": "Research", "items": [
+    { "title": "Undergraduate researcher, SecAI Lab", "when": "Since January 2026", "detail": "AI security" }
+  ] },
+  { "id": "awards", "order": 3, "heading": "Competitions and awards", "items": [
+    { "title": "Name of a competition or an award", "when": "Month 2026", "detail": "Your role and the result, in one line" }
+  ] },
+  { "id": "talks", "order": 4, "heading": "Talks", "items": [
+    { "title": "Title of a talk", "when": "Month 2026", "detail": "Where it was and who it was for" }
+  ] },
+  { "id": "skills", "order": 5, "heading": "Works with", "items": [
+    { "title": "Languages and tools you trust most", "detail": "Three is enough" }
+  ] }
+]
