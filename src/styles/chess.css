@@ -14,7 +14,7 @@
 .chess {
   --symbols: 'Chess Pieces', 'Segoe UI Symbol', 'Apple Symbols', sans-serif;
   display: grid;
-  grid-template-columns: minmax(0, 600px) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 600px) minmax(340px, 1fr);
   gap: 18px clamp(28px, 5vw, 72px);
   align-items: start;
   color: var(--soft);
