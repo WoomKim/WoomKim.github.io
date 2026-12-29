@@ -19,7 +19,7 @@ npm run dev
 
 | 바꿀 내용 | 파일 |
 | --- | --- |
-| 이름, 이메일, GitHub, Google Scholar, 관심 분야, 주제 목록 | `site.config.mjs` |
+| 이름, 이메일, GitHub, LinkedIn, Google Scholar, 관심 분야, 주제 목록 | `site.config.mjs` |
 | 연구 | `content/papers.json` |
 | 첫 화면의 Highlights | `content/highlights.json` |
 | 논문 포스터와 수상 사진 | `content/images/` |
@@ -29,7 +29,7 @@ npm run dev
 | 매일 뉴스 달력 | `personal_assistant` 저장소의 `docs/data/`에서 바로 읽음 (주소는 `site.config.mjs`의 `briefings`) |
 | 첫 화면의 큰 문장 | `src/pages/index.astro` |
 
-이메일, GitHub, Google Scholar는 비워 두면 사이트에 나오지 않습니다.
+이메일, GitHub, LinkedIn, Google Scholar는 비워 두면 사이트에 나오지 않습니다.
 
 ## 뉴스 저장하기
 

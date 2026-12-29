@@ -21,6 +21,9 @@ const icons = {
   scholar: '<path d="M8 1 0 6.5l3 2.1V12c1.200 1.900 3 3 5 3s3.800-1.100 5-3V8.600l3-2.100z"/>',
   github:
     '<path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>',
+  linkedin:
+    '<path d="M1.2 0h13.600C15.500 0 16 .5 16 1.200v13.600c0 .7-.5 1.200-1.200 1.200H1.200C.5 16 0 15.500 0 14.800V1.200C0 .5.5 0 1.200 0zM2.400 6v7.600h2.400V6zM3.600 2.200a1.400 1.400 0 1 0 0 2.800 1.400 1.400 0 0 0 0-2.800zM6.300 6v7.600h2.400V9.800c0-1 .4-1.800 1.400-1.800s1.200.9 1.200 1.900v3.700h2.400V9.300c0-2-.7-3.500-2.800-3.500-1.100 0-1.800.6-2.200 1.200V6z" fill-rule="evenodd"/>',
+  news: '<path d="M1.500 3h10v10h-9a1 1 0 0 1-1-1zM11.500 6h3v6a1 1 0 0 1-1 1h-2M4 6h5M4 8.500h5M4 11h3" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>',
   page: '<path d="M3 1.500h6.500l3.500 3.500v9.500h-10zM5.500 8h5M5.500 11h5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>',
   feed: '<path d="M2.500 2.500a11 11 0 0 1 11 11M2.500 7a6.500 6.500 0 0 1 6.500 6.500" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="3.500" cy="12.500" r="1.300"/>',
 };
@@ -34,6 +37,8 @@ const contacts = [
   site.email && { label: 'Email', href: `mailto:${site.email}`, icon: 'mail' },
   site.scholar && { label: 'Scholar', href: site.scholar, icon: 'scholar' },
   site.github && { label: 'GitHub', href: site.github, icon: 'github' },
+  site.linkedin && { label: 'LinkedIn', href: site.linkedin, icon: 'linkedin' },
+  { label: 'News', href: url('/news/'), icon: 'news' },
   { label: 'Résumé', href: url('/resume/'), icon: 'page' },
   (hasPosts || hasNews) && { label: 'RSS', href: url('/rss.xml'), icon: 'feed' },
 ].filter(Boolean) as { label: string; href: string; icon: keyof typeof icons }[];

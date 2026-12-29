@@ -8,6 +8,7 @@ export default {
 
   email: '',
   github: 'https://github.com/WoomKim',
+  linkedin: 'https://www.linkedin.com/in/%EC%9A%B0%EB%AF%BC-%EA%B9%80-995b263b3/',
   scholar: '',
 
   // Shown on the first page, joined into one sentence.
