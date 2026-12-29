@@ -76,7 +76,7 @@ const contacts = [
     }
     <main><slot /></main>
     <footer class="site-foot">
-      <p>© {new Date().getFullYear()} {site.name}</p>
+      <p>{site.name}</p>
       <nav aria-label="Contact">
         {
           contacts.map(({ label, href, icon }) => (
