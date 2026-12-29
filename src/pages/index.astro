@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
 import site from '../../site.config.mjs';
+import Game from '../components/Game.astro';
 import Base from '../layouts/Base.astro';
 import { fullDate, getNews, getPaperGroups, getPosts, newsHref, shortMonth, url } from '../lib/site';
 
@@ -100,8 +101,13 @@ const lists = [
 
   <section class="row">
     <h2>Interests</h2>
-    <p class="interests">{joined.map((part) => (part.type === 'element' ? <b>{part.value}</b> : part.value))}.</p>
+    <p class="interests">{joined.map((part) => {
+      if (part.type !== 'element') return part.value;
+      return <b>{part.value === 'AI security' ? <button type="button" class="plain" data-opens="poisoned-tool">{part.value}</button> : part.value}</b>;
+    })}.</p>
   </section>
+
+  <Game />
 </Base>
 
 <style>

@@ -1,0 +1,59 @@
+---
+// A hidden shelf of books and other likes, from content/shelf.json.
+// The name at the bottom of every page opens it.
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  shelf: CollectionEntry<'shelf'>[];
+}
+
+const { shelf } = Astro.props;
+---
+
+<dialog class="egg" id="shelf" aria-labelledby="shelf-title">
+  <div class="top">
+    <h2 id="shelf-title">You found the shelf</h2>
+    <button type="button" data-close>Close</button>
+  </div>
+  {shelf.length === 0 && <p>It is still empty. Books and other favourites will go here.</p>}
+  {
+    shelf.map(({ data }) => (
+      <section>
+        <h3>{data.heading}</h3>
+        <ul>
+          {data.items.map((item) => (
+            <li>
+              {item.link ? <a href={item.link}>{item.title}</a> : <b>{item.title}</b>}
+              {item.note && <span>{item.note}</span>}
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</dialog>
+
+<style is:global>
+  .egg h3 {
+    padding: 22px 0 6px;
+    color: var(--mint);
+    font-size: 17px;
+    font-weight: 600;
+  }
+
+  .egg li {
+    padding: 5px 0;
+  }
+
+  .egg li :is(a, b) {
+    display: block;
+    color: var(--ink);
+    font-size: 20px;
+    line-height: 1.35;
+    font-weight: 600;
+  }
+
+  .egg li span {
+    font-size: 16px;
+  }
+</style>

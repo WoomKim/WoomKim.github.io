@@ -27,6 +27,8 @@ npm run dev
 | 사이드 프로젝트와 공부 기록 | `content/computer-science/` |
 | 직접 저장한 기사 | `content/news/` |
 | 매일 뉴스 달력 | `personal_assistant` 저장소의 `docs/data/`에서 바로 읽음 (주소는 `site.config.mjs`의 `briefings`) |
+| 숨은 책장 (맨 아래 이름을 누르면 열림) | `content/shelf.json` |
+| 숨은 게임 (Interests의 AI security를 누르면 열림) | `src/scripts/game.ts` |
 | 첫 화면의 큰 문장 | `src/pages/index.astro` |
 
 이메일, GitHub, LinkedIn, Google Scholar는 비워 두면 사이트에 나오지 않습니다.

@@ -99,4 +99,14 @@ const resume = defineCollection({
   }),
 });
 
-export const collections = { posts, news, papers, highlights, resume };
+// Books and other likes, hidden behind the name at the bottom of the page.
+const shelf = defineCollection({
+  loader: file('content/shelf.json'),
+  schema: z.object({
+    order: z.number(),
+    heading: z.string().min(1),
+    items: z.array(z.object({ title: z.string().min(1), note: z.string().default(''), link: z.url().optional() })).min(1),
+  }),
+});
+
+export const collections = { posts, news, papers, highlights, resume, shelf };

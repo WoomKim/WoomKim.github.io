@@ -218,6 +218,71 @@ main {
   color: var(--ink);
 }
 
+/* A word that hides something. It looks like the text around it. */
+.plain {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+
+.egg {
+  width: min(640px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 0 0 26px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--soft);
+}
+
+.egg::backdrop {
+  background: rgb(0 0 0 / 0.7);
+}
+
+.egg > * {
+  margin: 0 26px;
+}
+
+.egg .top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 22px 0 8px;
+}
+
+.egg h2 {
+  color: var(--ink);
+  font-size: 26px;
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.egg [data-close],
+.egg .go {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--soft);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.egg [data-close] {
+  margin-top: -5px;
+}
+
+.egg .go {
+  margin-top: 10px;
+  color: var(--mint);
+  font-size: 22px;
+}
+
 @media (max-width: 760px) {
   body {
     padding-top: 30px;

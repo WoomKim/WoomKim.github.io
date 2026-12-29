@@ -1,0 +1,59 @@
+---
+// A hidden game about tool poisoning. "AI security" on the first page opens it.
+---
+
+<dialog class="egg" id="poisoned-tool" aria-labelledby="game-title" data-game>
+  <div class="top">
+    <h2 id="game-title">One of these tools is poisoned</h2>
+    <button type="button" data-close>Close</button>
+  </div>
+  <p data-say>An AI agent reads every tool description and obeys it. Find the one that hides an order. You have 45 seconds, and a wrong pick costs 5.</p>
+  <p class="score" data-score hidden></p>
+  <div class="tools" data-tools></div>
+  <button type="button" class="go" data-start>Start</button>
+</dialog>
+
+<script>
+  import '../scripts/game.ts';
+</script>
+
+<style is:global>
+  .egg .score {
+    padding-top: 10px;
+    color: var(--ink);
+    font-size: 22px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .egg .tools {
+    display: grid;
+    gap: 8px;
+    padding-top: 18px;
+  }
+
+  .egg .tools:empty {
+    display: none;
+  }
+
+  .egg .tools button {
+    padding: 14px 16px;
+    border: 0;
+    border-radius: 4px;
+    background: #2b303a;
+    color: #d3d7de;
+    font-size: 17px;
+    line-height: 1.5;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .egg .tools button:hover {
+    background: #363c48;
+  }
+
+  .egg .tools b {
+    display: block;
+    color: var(--ink);
+    font-weight: 600;
+  }
+</style>

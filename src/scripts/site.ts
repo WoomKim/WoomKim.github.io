@@ -164,3 +164,19 @@ for (const button of all<HTMLButtonElement>('[data-copy]')) {
 }
 
 for (const button of all('[data-print]')) button.addEventListener('click', () => window.print());
+
+/* ---------- Things to find ---------- */
+
+for (const button of all<HTMLButtonElement>('[data-opens]')) {
+  button.addEventListener('click', () => document.querySelector<HTMLDialogElement>(`#${button.dataset.opens}`)?.showModal());
+}
+
+for (const box of all<HTMLDialogElement>('dialog.egg')) {
+  box.addEventListener('click', (event) => {
+    const { left, right, top, bottom } = box.getBoundingClientRect();
+    const { clientX: x, clientY: y } = event;
+    // A press on the dark area around the box closes it too.
+    const outside = event.target === box && (x < left || x > right || y < top || y > bottom);
+    if (outside || (event.target as HTMLElement).closest('[data-close]')) box.close();
+  });
+}
