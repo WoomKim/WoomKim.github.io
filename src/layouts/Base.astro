@@ -17,7 +17,6 @@ interface Props {
 }
 
 const { title, description = site.description, section, home = false, article = false } = Astro.props;
-// Computer science is in the menu from the start, but search engines wait for the first post.
 const icons = {
   mail: '<path d="M1.5 3.5h13v9h-13zM1.5 4l6.5 5 6.5-5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>',
   scholar: '<path d="M8 1 0 6.5l3 2.1V12c1.200 1.900 3 3 5 3s3.800-1.100 5-3V8.600l3-2.100z"/>',
@@ -31,7 +30,6 @@ const icons = {
 };
 const hasPosts = (await getPosts()).length > 0;
 const hasNews = (await getNews()).length > 0;
-const empty = section === 'computer-science' && !hasPosts;
 const fullTitle = title ? `${title} | ${site.name}` : site.name;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const here = (name: string) => (section === name ? 'page' : undefined);
@@ -55,7 +53,6 @@ const contacts = [
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#0e0f12" />
-    {empty && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
     <link rel="sitemap" href={url('/sitemap-index.xml')} />

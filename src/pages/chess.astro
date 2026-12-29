@@ -1,0 +1,88 @@
+---
+// 증강체스 (Augmented Chess). The rules are in src/scripts/chess/rules.ts and the text is in words.ts.
+import '../styles/chess.css';
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/site';
+import { ELOS } from '../scripts/chess/stockfish';
+---
+
+<Base title="Augmented Chess" section="computer-science" description="Chess with a deck of cards: each card decides how many moves you get, and each player has three lives. Play against the computer or a friend.">
+  <noscript><p>This game needs JavaScript.</p></noscript>
+  <div class="chess" data-chess data-engine={url('/stockfish/stockfish-19-lite-single.js')} data-needs-js>
+    <header>
+      <h1 data-word="title">Augmented Chess</h1>
+      <div class="langs">
+        <button type="button" lang="ko" data-language="ko">한국어</button>
+        <button type="button" lang="en" data-language="en">English</button>
+      </div>
+    </header>
+
+    <div class="play">
+      <div class="player" data-part="theirs"></div>
+      <div class="board" data-part="board" role="group">
+        <svg data-part="arrows" viewBox="0 0 800 800" aria-hidden="true"></svg>
+      </div>
+      <div class="player" data-part="mine"></div>
+    </div>
+
+    <div class="aside">
+      <section class="hand">
+        <div class="slot">
+          <div class="card" data-part="card">
+            <div class="face back"><b data-word="cardBack"></b></div>
+            <div class="face front" data-part="front"></div>
+          </div>
+        </div>
+        <div>
+          <p class="status" data-part="status" role="status"></p>
+          <p class="left" data-part="left"></p>
+          <div class="choices" data-part="choices"></div>
+          <p class="meta" data-part="meta"></p>
+        </div>
+      </section>
+
+      <details>
+        <summary data-word="rules"></summary>
+        <ol class="rules" data-part="rules"></ol>
+      </details>
+      <details>
+        <summary data-word="settings"></summary>
+        <div class="settings">
+          <label for="chess-mode" data-word="mode"></label>
+          <select id="chess-mode" data-part="mode">
+            <option value="ai" data-word="modeAi"></option>
+            <option value="local" data-word="modeLocal"></option>
+          </select>
+          <label for="chess-side" data-word="mySide"></label>
+          <select id="chess-side" data-part="side">
+            <option value="w" data-word="sideW"></option>
+            <option value="b" data-word="sideB"></option>
+          </select>
+          <label for="chess-level" data-word="level"></label>
+          <select id="chess-level" data-part="level">
+            {ELOS.map((elo) => <option value={elo} selected={elo === 1500}>{elo}</option>)}
+          </select>
+          <button type="button" class="btn" data-part="new" data-word="newGame"></button>
+          <p class="engine" data-part="engine"></p>
+        </div>
+      </details>
+      <details open>
+        <summary data-word="log"></summary>
+        <ul class="log" data-part="log"></ul>
+      </details>
+    </div>
+
+    <dialog class="egg" data-part="result" aria-labelledby="chess-result">
+      <div class="top">
+        <h2 id="chess-result" data-part="result-title"></h2>
+        <button type="button" data-close data-part="close" data-word="close"></button>
+      </div>
+      <p data-part="result-text"></p>
+      <button type="button" class="go" data-part="again" data-word="again"></button>
+    </dialog>
+  </div>
+</Base>
+
+<script>
+  import '../scripts/chess/game.ts';
+</script>

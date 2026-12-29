@@ -9,7 +9,17 @@ const kinds = [...new Set(posts.map((post) => post.data.kind))];
 
 <Base title="Computer science" section="computer-science" description="Side projects and study notes by Woomin Kim.">
   <h1 class="hidden-title">Computer science</h1>
-  {posts.length === 0 && <p class="soon">Side projects and study notes. Nothing here yet.</p>}
+  <article class="entry">
+    <div>
+      <h2>
+        <a href={url('/chess/')}>Augmented Chess</a>
+      </h2>
+      <p class="meta">
+        <span>Side project</span>
+        <span>Chess with a deck of cards. Play it here.</span>
+      </p>
+    </div>
+  </article>
   <div hidden={posts.length === 0} data-list="posts" data-index={url('/search.json')} data-keep-url>
     <Filters label="Search projects and notes" kinds={kinds} topics={countTopics(posts)} only="Saved" />
     {
@@ -41,9 +51,3 @@ const kinds = [...new Set(posts.map((post) => post.data.kind))];
     }
   </div>
 </Base>
-
-<style>
-  .soon {
-    font-size: 22px;
-  }
-</style>

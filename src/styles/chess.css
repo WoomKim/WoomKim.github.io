@@ -1,0 +1,513 @@
+/* The chess pieces look the same on every device. See src/fonts/OFL.txt. */
+@font-face {
+  font-family: 'Chess Pieces';
+  src: url('../fonts/chess-pieces.woff2') format('woff2');
+  unicode-range: U+265A-265F, U+2665, U+271A;
+}
+
+@font-face {
+  font-family: 'Chess Pieces';
+  src: url('../fonts/chess-arrows.woff2') format('woff2');
+  unicode-range: U+21C4, U+2298;
+}
+
+.chess {
+  --symbols: 'Chess Pieces', 'Segoe UI Symbol', 'Apple Symbols', sans-serif;
+  display: grid;
+  grid-template-columns: minmax(0, 600px) minmax(0, 1fr);
+  gap: 18px clamp(28px, 5vw, 72px);
+  align-items: start;
+  color: var(--soft);
+}
+
+.chess header {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 24px;
+}
+
+.chess h1 {
+  color: var(--ink);
+  font-size: clamp(28px, 3vw, 38px);
+  line-height: 1.28;
+  font-weight: 600;
+  letter-spacing: -0.028em;
+}
+
+.chess .langs {
+  display: flex;
+  gap: 18px;
+}
+
+.chess .langs button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.chess .langs [aria-pressed='true'] {
+  color: var(--ink);
+}
+
+.chess .player {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 10px;
+  min-height: 48px;
+}
+
+.chess .player b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.chess .chip {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--soft);
+  border-radius: 4px;
+}
+
+.chess .chip.w {
+  background: #fff;
+}
+
+.chess .chip.b {
+  background: #14161b;
+}
+
+.chess .turn {
+  padding: 0 9px;
+  border-radius: 4px;
+  background: var(--mint);
+  color: var(--bg);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.chess .graves {
+  font: 18px/1.2 var(--symbols);
+}
+
+.chess .hearts {
+  margin-left: auto;
+  color: var(--ink);
+  font: 22px/1 var(--symbols);
+  letter-spacing: 3px;
+}
+
+.chess .hearts .off {
+  color: var(--line);
+}
+
+/* Board */
+.chess .board {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  aspect-ratio: 1;
+  container-type: inline-size;
+  border-radius: 4px;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.chess .sq {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: #a9aeb9;
+  color: #4c515c;
+}
+
+.chess .sq.dark {
+  background: #6b717e;
+  color: #d3d7de;
+}
+
+.chess .sq > * {
+  pointer-events: none;
+}
+
+.chess .sq.last {
+  background: #c6cad2;
+}
+
+.chess .sq.dark.last {
+  background: #8d93a0;
+}
+
+.chess .sq.sel {
+  background: #74cfa4;
+}
+
+/* A king that can be hit right now. */
+.chess .sq.danger {
+  box-shadow: inset 0 0 0 0.7cqw #fff, inset 0 0 0 1.3cqw #14161b;
+}
+
+.chess .sq.marked {
+  background: repeating-linear-gradient(45deg, #14161b 0 6px, #40454f 6px 12px);
+}
+
+.chess .sq:focus-visible {
+  outline-offset: -4px;
+  z-index: 3;
+}
+
+.chess .pc {
+  font: 10.2cqw/1 var(--symbols);
+}
+
+.chess .pc.w {
+  color: #fff;
+  -webkit-text-stroke: 1.6px #14161b;
+  paint-order: stroke fill;
+}
+
+.chess .pc.b {
+  color: #14161b;
+}
+
+.chess .pc.lift {
+  opacity: 0.25;
+}
+
+.chess .pc.ghost {
+  position: fixed;
+  z-index: 50;
+  transform: translate(-50%, -55%);
+  pointer-events: none;
+}
+
+.chess .dot,
+.chess .ring {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.chess .dot {
+  width: 28%;
+  height: 28%;
+  background: rgb(20 22 27 / 0.45);
+}
+
+.chess .ring {
+  inset: 5%;
+  border: 0.7cqw solid rgb(20 22 27 / 0.6);
+}
+
+.chess .ring.hit {
+  border-color: var(--mint);
+}
+
+.chess .coord {
+  position: absolute;
+  font-size: 11px;
+  line-height: 1;
+  font-weight: 600;
+}
+
+.chess .rank {
+  top: 4px;
+  left: 4px;
+}
+
+.chess .file {
+  right: 4px;
+  bottom: 4px;
+}
+
+.chess .board svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.chess .shaft {
+  fill: none;
+  stroke: var(--mint);
+  stroke-width: 17;
+  stroke-linejoin: round;
+}
+
+.chess .head {
+  fill: var(--mint);
+}
+
+.chess .spin {
+  animation: chess-spin 0.75s cubic-bezier(0.5, 0, 0.3, 1);
+}
+
+@keyframes chess-spin {
+  to {
+    transform: rotate(180deg);
+  }
+}
+
+/* Cards: numbers are light, and the special ones are dark with a mint sign. */
+.chess .hand {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+  min-height: 236px;
+  padding: 24px 0;
+}
+
+.chess .slot {
+  width: 122px;
+  height: 176px;
+  perspective: 700px;
+}
+
+.chess .card {
+  position: relative;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.3, 0.7, 0.3, 1.2);
+}
+
+.chess .card.flip {
+  transform: rotateY(180deg);
+}
+
+.chess .face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.chess .back {
+  background: repeating-linear-gradient(45deg, #1d2027 0 9px, #262a33 9px 18px);
+}
+
+.chess .back b {
+  color: var(--ink);
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.chess .front {
+  transform: rotateY(180deg);
+  background: var(--panel);
+  color: var(--mint);
+}
+
+.chess .num1 {
+  background: #fff;
+  color: #14161b;
+}
+
+.chess .num2 {
+  background: #ccd0d8;
+  color: #14161b;
+}
+
+.chess .num3 {
+  background: #9ea4b0;
+  color: #14161b;
+}
+
+.chess .big {
+  font: 600 74px/1 'Chess Pieces', 'Instrument Sans Variable', sans-serif;
+}
+
+.chess .what {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.chess .front:not(.num1, .num2, .num3) .what {
+  color: var(--ink);
+}
+
+.chess .status {
+  color: var(--ink);
+  font-size: 20px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.chess .left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+}
+
+.chess .pip {
+  width: 24px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--line);
+}
+
+.chess .pip.on {
+  background: var(--mint);
+}
+
+.chess small,
+.chess .meta,
+.chess .engine {
+  font-size: 15px;
+}
+
+.chess small {
+  margin-left: 4px;
+}
+
+.chess .meta {
+  display: block;
+  padding-top: 10px;
+  color: var(--soft);
+}
+
+.chess .meta.sudden {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.chess .choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chess .btn {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 4px;
+  background: #2b303a;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.chess .btn:hover {
+  background: #363c48;
+}
+
+.chess .btn.on {
+  background: var(--mint);
+  color: var(--bg);
+}
+
+.chess details {
+  border-top: 1px solid var(--line);
+}
+
+.chess summary {
+  padding: 12px 0;
+  color: var(--ink);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chess .rules,
+.chess .log {
+  margin: 0 0 18px;
+  font-size: 16px;
+}
+
+.chess .rules {
+  padding-left: 24px;
+}
+
+.chess .rules li {
+  padding: 3px 0;
+}
+
+.chess .log {
+  max-height: 240px;
+  overflow: auto;
+}
+
+.chess .log li {
+  padding: 3px 0;
+}
+
+.chess .log li:first-child {
+  color: var(--ink);
+}
+
+.chess .settings {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 10px 20px;
+  align-items: center;
+  padding-bottom: 20px;
+}
+
+.chess select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--panel);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+}
+
+.chess select:disabled {
+  opacity: 0.45;
+}
+
+.chess .settings .btn,
+.chess .engine {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 900px) {
+  .chess {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .chess .play {
+    max-width: 600px;
+  }
+
+  .chess .hand {
+    gap: 18px;
+    padding: 6px 0 20px;
+    min-height: 200px;
+  }
+
+  .chess .slot {
+    width: 104px;
+    height: 150px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chess .card {
+    transition: none;
+  }
+}

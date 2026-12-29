@@ -11,7 +11,7 @@ const pages = files.filter((file) => file.endsWith('.html'));
 const read = (file) => readFileSync(path.join(dist, file), 'utf8');
 
 test('every page in the menu exists', () => {
-  for (const page of ['', 'research/', 'computer-science/', 'news/', 'resume/']) {
+  for (const page of ['', 'research/', 'computer-science/', 'news/', 'resume/', 'chess/']) {
     assert.ok(pages.includes(`${page}index.html`), `/${page} is missing`);
   }
 });

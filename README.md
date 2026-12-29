@@ -15,7 +15,7 @@ npm run dev
 
 ## 무엇이 어디에 있나
 
-첫 화면의 computer science를 누르면 사이드 프로젝트와 공부 기록이 보입니다. 지금은 비어 있고, 하나라도 넣으면 첫 화면에도 최근 글이 나타납니다.
+첫 화면의 computer science를 누르면 증강체스와 사이드 프로젝트, 공부 기록이 보입니다. 글은 아직 없고, 하나라도 넣으면 첫 화면에도 최근 글이 나타납니다.
 
 | 바꿀 내용 | 파일 |
 | --- | --- |
@@ -29,6 +29,7 @@ npm run dev
 | 매일 뉴스 달력 | `personal_assistant` 저장소의 `docs/data/`에서 바로 읽음 (주소는 `site.config.mjs`의 `briefings`) |
 | 숨은 책장 (맨 아래 이름을 누르면 열림) | `content/shelf.json` |
 | 숨은 게임 (Interests의 AI security를 누르면 열림) | `src/scripts/game.ts` |
+| 증강체스 (`/chess/`) | 규칙은 `src/scripts/chess/rules.ts`, 문구는 `src/scripts/chess/words.ts`, 상대 엔진은 `public/stockfish/` (스톡피시 19, GPL-3.0) |
 | 첫 화면의 큰 문장 | `src/pages/index.astro` |
 
 이메일, GitHub, LinkedIn, Google Scholar는 비워 두면 사이트에 나오지 않습니다.
