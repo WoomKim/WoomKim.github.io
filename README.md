@@ -1,6 +1,6 @@
 # 우민 웹사이트
 
-글, 논문, 프로젝트, 뉴스를 파일로 넣으면 사이트가 만들어집니다. 서버나 데이터베이스는 없습니다.
+글, 논문, 뉴스를 파일로 넣으면 사이트가 만들어집니다. 서버나 데이터베이스는 없습니다.
 
 ## 내 컴퓨터에서 보기
 
@@ -13,16 +13,16 @@ npm run dev
 
 `http://localhost:4321`을 열면 보입니다. 파일을 저장하면 화면도 바로 바뀝니다.
 
-## 먼저 바꿀 것
+## 무엇이 어디에 있나
 
-지금 들어 있는 글과 프로젝트는 대부분 샘플입니다.
+글과 뉴스는 비어 있습니다. 하나라도 넣으면 메뉴와 첫 화면에 저절로 나타납니다.
 
 | 바꿀 내용 | 파일 |
 | --- | --- |
 | 이름, 이메일, GitHub, Google Scholar, 관심 분야, 주제 목록 | `site.config.mjs` |
 | 연구 | `content/papers.json` |
-| 프로젝트 | `content/projects.json` |
 | 첫 화면의 Highlights | `content/highlights.json` |
+| 논문 포스터와 수상 사진 | `content/images/` |
 | 이력서 | `content/resume.json` |
 | 글 | `content/writing/` |
 | 뉴스 | `content/news/` |
@@ -53,14 +53,14 @@ npm run new -- news https://example.com/article "기사 제목"
 ## 글 쓰기
 
 ```bash
-npm run new -- post "How the project was made"
+npm run new -- post "Notes on a paper"
 ```
 
 `content/writing/`에 초안이 생깁니다. 다 쓰고 나서 `draft: true` 줄을 지워야 사이트에 올라갑니다.
 
-- `kind`: `Paper note`, `Project`, `Talk`, `Tutorial` 중 하나
+- `kind`: `Paper note`, `Talk`, `Tutorial` 중 하나
 - `topics`: `site.config.mjs`의 주제 목록에 있는 것만
-- `paper`, `project`: 논문이나 프로젝트의 `id`. 적어 두면 글과 연구, 프로젝트 페이지가 서로 연결됩니다.
+- `paper`: 논문의 `id`. 적어 두면 글과 연구 페이지가 서로 연결됩니다.
 - `cover`: 대표 이미지. 글 파일 옆에 이미지를 두고 `./image.png`처럼 적습니다.
 
 본문에서 `**굵게**` 표시한 부분은 화면에서 밝게 보입니다.

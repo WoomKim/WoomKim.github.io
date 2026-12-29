@@ -1,6 +1,0 @@
-[
-  { "id": "main-project", "order": 1, "name": "Your main project", "does": "solves one problem you can say in a sentence.", "stack": ["Python", "Web"], "repo": "https://example.com/main", "demo": "https://example.com/demo" },
-  { "id": "second-project", "order": 2, "name": "A second project", "does": "was built to support the research.", "stack": ["C++"], "repo": "https://example.com/second" },
-  { "id": "third-project", "order": 3, "name": "A third project", "does": "went to a competition with the team.", "stack": ["Python"], "repo": "https://example.com/third" },
-  { "id": "small-tool", "order": 4, "name": "A small tool", "does": "came out of one weekend.", "stack": ["TypeScript"], "demo": "https://example.com/tool" }
-]

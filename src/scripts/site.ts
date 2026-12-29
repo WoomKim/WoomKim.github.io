@@ -43,24 +43,6 @@ for (const button of all<HTMLButtonElement>('[data-save]')) {
 
 paintSaved();
 
-/* ---------- First page: words in the sentence switch the list below ---------- */
-
-for (const home of all('[data-home]')) {
-  const words = all<HTMLAnchorElement>('[data-panel]', home);
-  const show = (name: string) => {
-    for (const word of words) word.toggleAttribute('data-on', word.dataset.panel === name);
-    for (const panel of all('[data-panel-body]', home)) panel.hidden = panel.dataset.panelBody !== name;
-  };
-  for (const word of words) {
-    word.addEventListener('click', (event) => {
-      // A new tab, or a second press on the same word, opens the page itself.
-      if (event.metaKey || event.ctrlKey || event.shiftKey || word.hasAttribute('data-on')) return;
-      event.preventDefault();
-      show(word.dataset.panel!);
-    });
-  }
-}
-
 /* ---------- Lists: search, kind, topic, saved ---------- */
 
 // Up to this many entries, the rest dims and stays in place. In a longer list it is hidden.

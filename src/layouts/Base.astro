@@ -2,19 +2,23 @@
 import '@fontsource-variable/instrument-sans';
 import '../styles/global.css';
 import site from '../../site.config.mjs';
-import { url } from '../lib/site';
+import { getNews, getPosts, url } from '../lib/site';
 
 interface Props {
   title?: string;
   description?: string;
   /** The word that lights up in the menu sentence. */
-  section?: 'research' | 'code' | 'writing' | 'news' | 'resume';
+  section?: 'research' | 'writing' | 'news' | 'resume';
   /** The first page has a bigger sentence of its own. */
   home?: boolean;
   article?: boolean;
 }
 
 const { title, description = site.description, section, home = false, article = false } = Astro.props;
+// Writing and news join the menu once there is something in them.
+const hasWriting = (await getPosts()).length > 0;
+const hasNews = (await getNews()).length > 0;
+const empty = (section === 'writing' && !hasWriting) || (section === 'news' && !hasNews);
 const fullTitle = title ? `${title} | ${site.name}` : site.name;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const here = (name: string) => (section === name ? 'page' : undefined);
@@ -33,6 +37,7 @@ const contacts = [
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#0e0f12" />
+    {empty && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
     <link rel="sitemap" href={url('/sitemap-index.xml')} />
@@ -50,12 +55,10 @@ const contacts = [
     {
       !home && (
         <nav class="menu" aria-label="Main">
-          <a href={url('/')}>{site.name}</a> does{' '}
-          <a href={url('/research/')} aria-current={here('research')}>research</a>, builds{' '}
-          <a href={url('/code/')} aria-current={here('code')}>code</a>, writes{' '}
-          <a href={url('/writing/')} aria-current={here('writing')}>notes</a> and keeps the{' '}
-          <a href={url('/news/')} aria-current={here('news')}>news</a>. The path so far is in the{' '}
-          <a href={url('/resume/')} aria-current={here('resume')}>résumé</a>.
+          <a href={url('/')}>{site.name}</a> does <a href={url('/research/')} aria-current={here('research')}>research</a>
+          {hasWriting && <>, writes <a href={url('/writing/')} aria-current={here('writing')}>notes</a></>}
+          {hasNews && <>, keeps up with the <a href={url('/news/')} aria-current={here('news')}>news</a></>}
+          , and the path so far is in the <a href={url('/resume/')} aria-current={here('resume')}>résumé</a>.
         </nav>
       )
     }
@@ -66,11 +69,13 @@ const contacts = [
           {contacts.map(({ label, href }) => <a href={href}>{label}</a>)}
           <a href={url('/resume/')}>Résumé</a>
         </nav>
-        <nav aria-label="Feeds">
-          <a href={url('/rss.xml')}>RSS, everything</a>
-          <a href={url('/writing/rss.xml')}>RSS, writing</a>
-          <a href={url('/news/rss.xml')}>RSS, news</a>
-        </nav>
+        {
+          (hasWriting || hasNews) && (
+            <nav aria-label="Feeds">
+              <a href={url('/rss.xml')}>RSS</a>
+            </nav>
+          )
+        }
       </div>
     </footer>
     <script>

@@ -25,14 +25,13 @@ const writing = defineCollection({
     z.object({
       title: z.string().min(1),
       date: day,
-      kind: z.enum(['Paper note', 'Project', 'Talk', 'Tutorial']),
+      kind: z.enum(['Paper note', 'Talk', 'Tutorial']),
       summary: z.string().min(1).max(300),
       topics,
       cover: image().optional(),
       coverAlt: z.string().default(''),
-      // Connect a post to a paper or a project by its id. The link then shows on both pages.
+      // Connect a post to a paper by its id. The link then shows on both pages.
       paper: reference('papers').optional(),
-      project: reference('projects').optional(),
       draft: z.boolean().default(false),
     }),
 });
@@ -55,41 +54,37 @@ const news = defineCollection({
 
 const papers = defineCollection({
   loader: file('content/papers.json'),
-  schema: z.object({
-    title: z.string().min(1),
-    authors: z.array(z.string()).min(1),
-    status: z.enum(['In progress', 'Submitted', 'Published']),
-    year: z.number().int(),
-    venue: z.string().default(''),
-    abstract: z.string().default(''),
-    pdf: z.string().optional(),
-    slides: z.string().optional(),
-    bibtex: z.string().optional(),
-    project: reference('projects').optional(),
-  }),
-});
-
-const projects = defineCollection({
-  loader: file('content/projects.json'),
-  schema: z.object({
-    order: z.number(),
-    name: z.string().min(1),
-    // Finishes the sentence that starts with the name.
-    does: z.string().min(1),
-    stack: z.array(z.string()).default([]),
-    repo: z.string().optional(),
-    demo: z.string().optional(),
-  }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string().min(1),
+      // The title in the paper's own language, when that is not English.
+      originalTitle: z.string().optional(),
+      authors: z.array(z.string()).min(1),
+      status: z.enum(['In progress', 'Submitted', 'Published']),
+      year: z.number().int(),
+      venue: z.string().default(''),
+      abstract: z.string().default(''),
+      // The paper's page at the publisher, shown first.
+      link: z.object({ label: z.string(), href: z.url() }).optional(),
+      pdf: z.string().optional(),
+      slides: z.string().optional(),
+      bibtex: z.string().optional(),
+      image: image().optional(),
+      imageAlt: z.string().default(''),
+    }),
 });
 
 const highlights = defineCollection({
   loader: file('content/highlights.json'),
-  schema: z.object({
-    date: day,
-    // Finishes the sentence "In December 2026, ..."
-    text: z.string().min(1),
-    href: z.string().optional(),
-  }),
+  schema: ({ image }) =>
+    z.object({
+      date: day,
+      title: z.string().min(1),
+      detail: z.string().default(''),
+      link: z.object({ label: z.string(), href: z.string() }).optional(),
+      image: image().optional(),
+      imageAlt: z.string().default(''),
+    }),
 });
 
 const resume = defineCollection({
@@ -101,4 +96,4 @@ const resume = defineCollection({
   }),
 });
 
-export const collections = { writing, news, papers, projects, highlights, resume };
+export const collections = { writing, news, papers, highlights, resume };

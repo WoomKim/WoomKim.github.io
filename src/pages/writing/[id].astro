@@ -17,7 +17,6 @@ interface Props {
 const { post, similar } = Astro.props;
 const { Content } = await render(post);
 const paper = post.data.paper && (await getEntry(post.data.paper));
-const project = post.data.project && (await getEntry(post.data.project));
 ---
 
 <Base title={post.data.title} description={post.data.summary} section="writing" article>
@@ -40,16 +39,11 @@ const project = post.data.project && (await getEntry(post.data.project));
     {post.data.cover && <Image class="cover" src={post.data.cover} alt={post.data.coverAlt} widths={[640, 1104]} sizes="(max-width: 760px) 100vw, 1104px" />}
     <div class="prose"><Content /></div>
     {
-      (paper || project || similar.length > 0) && (
+      (paper || similar.length > 0) && (
         <p class="links">
           {paper && (
             <>
               This came out of <a href={url(`/research/#${paper.id}`)}>{paper.data.title}</a>.{' '}
-            </>
-          )}
-          {project && (
-            <>
-              The code is in <a href={url(`/code/#${project.id}`)}>{project.data.name}</a>.{' '}
             </>
           )}
           {similar.length > 0 && (

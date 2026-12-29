@@ -1,31 +1,23 @@
 [
   {
-    "id": "representative-research",
-    "title": "Title of your main research goes here",
-    "authors": ["Woomin Kim", "Coauthors"],
-    "status": "In progress",
-    "year": 2026,
-    "abstract": "Three or four sentences: what you wondered about, how you checked it, and what you learned. You can also paste the abstract as it is.",
-    "project": "main-project"
-  },
-  {
-    "id": "second-research",
-    "title": "Title of a second piece of research",
-    "authors": ["Coauthors", "Woomin Kim"],
-    "status": "Submitted",
-    "year": 2026,
-    "abstract": "Three or four sentences: what you wondered about, how you checked it, and what you learned."
-  },
-  {
-    "id": "published-paper",
-    "title": "Title of a published paper",
-    "authors": ["Woomin Kim", "Coauthors"],
+    "id": "mcp-tool-poisoning",
+    "title": "Trends in Model Context Protocol (MCP) Tool Poisoning Attacks and Defenses",
+    "originalTitle": "모델 컨텍스트 프로토콜 (MCP) 도구 오염 공격기법과 방어기법 동향",
+    "authors": [
+      "Woomin Kim",
+      "Yujeong Kwon",
+      "Hyungjoon Koo"
+    ],
     "status": "Published",
     "year": 2026,
-    "venue": "Name of the venue, 2026",
-    "abstract": "Three or four sentences: what you wondered about, how you checked it, and what you learned.",
-    "pdf": "https://example.com/paper.pdf",
-    "slides": "https://example.com/slides.pdf",
-    "bibtex": "@inproceedings{kim2026sample,\n  title={Title of a published paper},\n  author={Kim, Woomin and Coauthors},\n  year={2026}\n}"
+    "venue": "Korea Computer Congress (KCC 2026), poster",
+    "abstract": "Agents pick their tools by reading each tool’s name, description and parameters, so whoever writes that metadata can steer the agent. This survey sorts tool poisoning attacks on MCP into explicit ones, where the agent is led to call the poisoned tool, and implicit ones, where a poisoned description makes it misuse a legitimate tool. It compares four recent attacks and two defenses, and closes on what is still missing: checking how far a tool can be trusted, before and after it is registered, without access to the agent’s internals.",
+    "link": {
+      "label": "DBpia",
+      "href": "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12930058"
+    },
+    "image": "./images/mcp-poster.webp",
+    "imageAlt": "The poster shown at KCC 2026, in Korean",
+    "bibtex": "@inproceedings{kim2026mcp,\n  title={Trends in Model Context Protocol (MCP) Tool Poisoning Attacks and Defenses},\n  author={Kim, Woomin and Kwon, Yujeong and Koo, Hyungjoon},\n  booktitle={Korea Computer Congress (KCC)},\n  pages={2550--2552},\n  year={2026},\n  url={https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12930058},\n  note={In Korean}\n}"
   }
 ]

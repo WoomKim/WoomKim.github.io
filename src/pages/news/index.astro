@@ -9,7 +9,8 @@ const kinds = [...new Set(news.map((item) => item.data.kind))];
 
 <Base title="News" section="news" description="Articles and papers worth a second look, with a note on what to check later.">
   <h1 class="hidden-title">News</h1>
-  <div data-list="items" data-keep-url>
+  {news.length === 0 && <p>Nothing here yet.</p>}
+  <div hidden={news.length === 0} data-list="items" data-keep-url>
     <Filters label="Search news" kinds={kinds} topics={countTopics(news)} only="To revisit" />
     {
       byMonth(news).map((month) => (

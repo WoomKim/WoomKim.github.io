@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import site from '../../site.config.mjs';
 import Base from '../layouts/Base.astro';
 import { getPaperGroups, getPosts, url } from '../lib/site';
@@ -15,9 +16,10 @@ const notesFor = (id: string) => posts.filter((post) => post.data.paper?.id === 
       <section>
         <h2 class="group">{group.label}</h2>
         {group.items.map(({ id, data }) => (
-          <article class="entry" id={id}>
+          <article class:list={['entry', { pictured: data.image }]} id={id}>
             <div>
               <h3>{data.title}</h3>
+              {data.originalTitle && <p class="original" lang="ko">{data.originalTitle}</p>}
               <p class="meta">
                 <b>{[data.status !== 'Published' && data.status, data.venue].filter(Boolean).join(', ') || data.year}</b>
                 <span>
@@ -30,9 +32,9 @@ const notesFor = (id: string) => posts.filter((post) => post.data.paper?.id === 
                 </span>
               </p>
               <div class="actions">
+                {data.link && <a href={data.link.href}>{data.link.label}</a>}
                 {data.pdf && <a href={url(data.pdf)}>PDF</a>}
                 {data.slides && <a href={url(data.slides)}>Slides</a>}
-                {data.project && <a href={url(`/code/#${data.project.id}`)}>Code</a>}
                 {notesFor(id).map((post) => (
                   <a href={url(`/writing/${post.id}/`)}>{post.data.kind === 'Paper note' ? 'Notes' : post.data.kind}</a>
                 ))}
@@ -42,13 +44,13 @@ const notesFor = (id: string) => posts.filter((post) => post.data.paper?.id === 
                   </button>
                 )}
               </div>
-              {data.abstract && (
-                <details>
-                  <summary>Abstract</summary>
-                  <p>{data.abstract}</p>
-                </details>
-              )}
+              {data.abstract && <p class="about">{data.abstract}</p>}
             </div>
+            {data.image && (
+              <div class="sheet">
+                <Image src={data.image} alt={data.imageAlt} widths={[340, 680]} sizes="(max-width: 760px) 100vw, 340px" loading="eager" />
+              </div>
+            )}
           </article>
         ))}
       </section>
@@ -62,30 +64,41 @@ const notesFor = (id: string) => posts.filter((post) => post.data.paper?.id === 
     font-weight: 500;
   }
 
-  details {
-    max-width: 44em;
+  .original {
+    padding: 8px 0 10px;
     color: var(--soft);
   }
 
-  summary {
-    display: inline-block;
-    padding: 6px 0;
-    color: var(--ink);
-    font-size: 17px;
-    font-weight: 500;
-    cursor: pointer;
+  .about {
+    max-width: 36em;
+    padding-top: 14px;
+    color: var(--soft);
+    font-size: 19px;
+    line-height: 1.7;
   }
 
-  summary::after {
-    content: ' +';
-    color: var(--dim);
+  .pictured {
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 28px 56px;
+    align-items: start;
   }
 
-  details[open] summary::after {
-    content: ' −';
+  .sheet img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
   }
 
-  details p {
-    padding-bottom: 10px;
+  @media (max-width: 760px) {
+    .pictured {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media print {
+    .sheet {
+      display: none;
+    }
   }
 </style>

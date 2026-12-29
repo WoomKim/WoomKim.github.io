@@ -1,186 +1,251 @@
 ---
 import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
 import site from '../../site.config.mjs';
 import Base from '../layouts/Base.astro';
-import { fullDate, getNews, getPaperGroups, getPosts, getProjects, hasPage, monthName, newsHref, url } from '../lib/site';
+import { fullDate, getNews, getPaperGroups, getPosts, newsHref, shortMonth, url } from '../lib/site';
 
-const [groups, projects, posts, news] = await Promise.all([getPaperGroups(), getProjects(), getPosts(), getNews()]);
-const papers = groups.flatMap((group) => group.items);
-const highlights = (await getCollection('highlights')).sort((a, b) => b.data.date.localeCompare(a.data.date)).slice(0, 4);
-
-const panels = [
-  {
-    name: 'research',
-    label: 'Research',
-    more: 'All research',
-    rows: papers.slice(0, 3).map((p) => ({ side: p.data.status, text: p.data.title, href: url(`/research/#${p.id}`) })),
-  },
-  {
-    name: 'code',
-    label: 'Code',
-    more: 'All code',
-    rows: projects.slice(0, 3).map((p) => ({ side: p.data.stack[0] ?? '', text: p.data.name, href: url(`/code/#${p.id}`) })),
-  },
-  {
-    name: 'writing',
-    label: 'Writing',
-    more: 'All writing',
-    rows: posts.slice(0, 3).map((p) => ({ side: fullDate(p.data.date), text: p.data.title, href: url(`/writing/${p.id}/`) })),
-  },
-  {
-    name: 'news',
-    label: 'News',
-    more: 'All news',
-    rows: news.slice(0, 3).map((n) => ({ side: fullDate(n.data.date), text: n.data.title, href: newsHref(n), out: !hasPage(n) && n.data.source })),
-  },
-];
+const [groups, posts, news] = await Promise.all([getPaperGroups(), getPosts(), getNews()]);
+const papers = groups.flatMap((group) => group.items).slice(0, 3);
+const highlights = (await getCollection('highlights')).sort((a, b) => b.data.date.localeCompare(a.data.date));
 const joined = new Intl.ListFormat('en').formatToParts(site.interests);
+
+// These two show up by themselves once there is a post or a saved article.
+const lists = [
+  {
+    name: 'Writing',
+    href: url('/writing/'),
+    rows: posts.slice(0, 3).map((p) => ({ date: p.data.date, text: p.data.title, href: url(`/writing/${p.id}/`) })),
+  },
+  {
+    name: 'News',
+    href: url('/news/'),
+    rows: news.slice(0, 3).map((n) => ({ date: n.data.date, text: n.data.title, href: newsHref(n) })),
+  },
+].filter((list) => list.rows.length > 0);
 ---
 
 <Base home>
-  <div data-home>
-    <h1 class="words">
-      I’m <a href={url('/resume/')}>{site.name}</a>, and I study computer science at Sungkyunkwan University. I look for{' '}
-      <a href={url('/research/')} data-panel="research" data-on>where AI breaks</a>, then work out how to keep it standing.{' '}
-      <a href={url('/code/')} data-panel="code">What I build</a>,{' '}
-      <a href={url('/writing/')} data-panel="writing">what I write</a> and{' '}
-      <a href={url('/news/')} data-panel="news">the news I want to revisit</a> all live here.
-    </h1>
-
-    {
-      panels.map((panel, i) => (
-        <section class="panel row" data-panel-body={panel.name} hidden={i > 0} aria-label={panel.label}>
-          <h2>{panel.label}</h2>
-          <ul>
-            {panel.rows.map((row) => (
-              <li>
-                <span>{row.side}</span>
-                <a href={row.href} rel={'out' in row && row.out ? 'noopener' : undefined}>
-                  {row.text}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <a class="more" href={url(`/${panel.name}/`)}>
-            {panel.more}
-          </a>
-        </section>
-      ))
-    }
-  </div>
+  <h1 class="words">
+    I’m <a href={url('/resume/')}>{site.name}</a>, and I study computer science at Sungkyunkwan University. I look for{' '}
+    <a class="lit" href={url('/research/')}>where AI breaks</a>, then work out how to keep it standing.
+  </h1>
 
   <section class="row">
-    <h2>Interests</h2>
-    <p>{joined.map((part) => (part.type === 'element' ? <b>{part.value}</b> : part.value))}.</p>
+    <h2>Research</h2>
+    <div class="stack">
+      {
+        papers.map(({ id, data }) => (
+          <article class:list={['item', { pictured: data.image }]}>
+            <div>
+              <h3>
+                <a href={url(`/research/#${id}`)}>{data.title}</a>
+              </h3>
+              <p>{data.venue || data.status}</p>
+              <p class="links">
+                {data.link && <a href={data.link.href}>{data.link.label}</a>}
+                {data.pdf && <a href={url(data.pdf)}>PDF</a>}
+                {data.slides && <a href={url(data.slides)}>Slides</a>}
+              </p>
+            </div>
+            {data.image && (
+              <a class="sheet" href={url(`/research/#${id}`)}>
+                <Image src={data.image} alt={data.imageAlt} widths={[360, 680]} sizes="(max-width: 760px) 180px, 230px" loading="eager" />
+              </a>
+            )}
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="row">
+    <h2>Highlights</h2>
+    <ol class="stack">
+      {
+        highlights.map(({ data }) => (
+          <li class="dated">
+            <time datetime={data.date.slice(0, 7)}>{shortMonth(data.date)}</time>
+            <div>
+              <h3>{data.title}</h3>
+              <p>
+                {data.detail} {data.link && <a href={url(data.link.href)}>{data.link.label}</a>}
+              </p>
+              {data.image && (
+                <Image class="photo" src={data.image} alt={data.imageAlt} widths={[640, 1000, 1400]} sizes="(max-width: 760px) 100vw, 700px" />
+              )}
+            </div>
+          </li>
+        ))
+      }
+    </ol>
   </section>
 
   {
-    highlights.length > 0 && (
+    lists.map((list) => (
       <section class="row">
-        <h2>Highlights</h2>
-        <p>
-          {highlights.map(({ data }) => (
-            <>
-              In {monthName(data.date)}, {data.href ? <a href={url(data.href)}>{data.text}</a> : <b>{data.text}</b>}.{' '}
-            </>
+        <h2>
+          <a href={list.href}>{list.name}</a>
+        </h2>
+        <ol class="stack tight">
+          {list.rows.map((row) => (
+            <li class="dated">
+              <time datetime={row.date}>{fullDate(row.date)}</time>
+              <a href={row.href}>{row.text}</a>
+            </li>
           ))}
-        </p>
+        </ol>
       </section>
-    )
+    ))
   }
+
+  <section class="row">
+    <h2>Interests</h2>
+    <p class="interests">{joined.map((part) => (part.type === 'element' ? <b>{part.value}</b> : part.value))}.</p>
+  </section>
 </Base>
 
 <style>
   .words {
-    max-width: 21em;
-    padding-bottom: 44px;
-    font-size: clamp(30px, 4.5vw, 60px);
-    line-height: 1.34;
+    max-width: 19em;
+    padding: 20px 0 84px;
+    font-size: clamp(32px, 5vw, 68px);
+    line-height: 1.24;
     font-weight: 600;
-    letter-spacing: -0.032em;
+    letter-spacing: -0.036em;
     text-wrap: pretty;
   }
 
-  .words a[data-on] {
+  .lit {
     color: var(--mint);
   }
 
   .row {
     display: grid;
-    grid-template-columns: 180px minmax(0, 1fr) auto;
-    gap: 8px 32px;
-    padding: 22px 0 26px;
+    grid-template-columns: 180px minmax(0, 1fr);
+    gap: 14px 32px;
+    padding: 30px 0 56px;
     border-top: 1px solid var(--line);
   }
 
-  .row[hidden] {
-    display: none;
-  }
-
-  .row h2 {
+  .row h2,
+  .row h2 a {
     color: var(--mint);
     font-size: 18px;
     line-height: 1.6;
     font-weight: 600;
   }
 
-  .row p {
-    grid-column: 2 / -1;
-    max-width: 42em;
-    font-size: 22px;
-    line-height: 1.6;
+  .row h3 {
+    color: var(--ink);
+    font-size: clamp(22px, 2.3vw, 30px);
+    line-height: 1.25;
+    font-weight: 600;
+    letter-spacing: -0.022em;
     text-wrap: pretty;
   }
 
-  .row :is(b, p a) {
+  .stack {
+    display: grid;
+    gap: 44px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tight {
+    gap: 12px;
+  }
+
+  .item.pictured {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 230px;
+    gap: 24px 56px;
+  }
+
+  .item p,
+  .dated p {
+    max-width: 36em;
+    padding-top: 8px;
+    color: var(--soft);
+  }
+
+  .links {
+    display: flex;
+    gap: 22px;
+  }
+
+  .links a,
+  .dated p a {
+    color: var(--mint);
+    font-weight: 500;
+  }
+
+  .links a {
+    padding: 8px 0;
+  }
+
+  .sheet img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+  }
+
+  .dated {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 4px 24px;
+    align-items: baseline;
+  }
+
+  time {
+    color: var(--soft);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .photo {
+    display: block;
+    width: 100%;
+    max-width: 700px;
+    height: auto;
+    margin-top: 22px;
+    border-radius: 4px;
+  }
+
+  .interests {
+    font-size: 22px;
+  }
+
+  .interests b {
     color: var(--ink);
     font-weight: 500;
   }
 
-  .panel {
-    min-height: 168px;
-    align-content: start;
-  }
-
-  .panel li {
-    display: grid;
-    grid-template-columns: 128px minmax(0, 1fr);
-    gap: 16px;
-    padding: 6px 0;
-  }
-
-  .panel li span {
-    color: var(--soft);
-  }
-
-  .more {
-    align-self: end;
-    padding: 6px 0;
-    color: var(--mint);
-    font-weight: 600;
-  }
-
   @media (max-width: 760px) {
     .words {
-      padding-bottom: 32px;
+      padding: 6px 0 48px;
     }
 
     .row {
       grid-template-columns: minmax(0, 1fr);
+      padding: 22px 0 40px;
     }
 
-    .row p {
-      grid-column: 1;
-      font-size: 19px;
-    }
-
-    .panel li {
+    .item.pictured {
       grid-template-columns: minmax(0, 1fr);
-      gap: 0;
     }
 
-    .more {
-      justify-self: start;
+    .sheet {
+      width: 180px;
+    }
+
+    .dated {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .interests {
+      font-size: 19px;
     }
   }
 </style>

@@ -9,7 +9,8 @@ const kinds = [...new Set(posts.map((post) => post.data.kind))];
 
 <Base title="Writing" section="writing">
   <h1 class="hidden-title">Writing</h1>
-  <div data-list="posts" data-index={url('/search.json')} data-keep-url>
+  {posts.length === 0 && <p>Nothing here yet.</p>}
+  <div hidden={posts.length === 0} data-list="posts" data-index={url('/search.json')} data-keep-url>
     <Filters label="Search writing" kinds={kinds} topics={countTopics(posts)} only="Saved" />
     {
       byMonth(posts).map((month) => (

@@ -11,7 +11,7 @@ const pages = files.filter((file) => file.endsWith('.html'));
 const read = (file) => readFileSync(path.join(dist, file), 'utf8');
 
 test('every page in the menu exists', () => {
-  for (const page of ['', 'research/', 'code/', 'writing/', 'news/', 'resume/']) {
+  for (const page of ['', 'research/', 'writing/', 'news/', 'resume/']) {
     assert.ok(pages.includes(`${page}index.html`), `/${page} is missing`);
   }
 });
@@ -55,6 +55,15 @@ test('sentences keep the spaces around their links', () => {
 test('feeds list every post and news item', () => {
   const count = (file) => (read(file).match(/<item>/g) ?? []).length;
   assert.equal(count('rss.xml'), count('writing/rss.xml') + count('news/rss.xml'));
+});
+
+test('there is no projects page, and empty sections stay out of the menu', () => {
+  assert.ok(!pages.some((page) => page.startsWith('code/')));
+  const home = read('index.html');
+  for (const part of ['writing', 'news']) {
+    const filled = readdirSync(path.join(dist, part), { withFileTypes: true }).some((entry) => entry.isDirectory());
+    if (!filled && !read(`${part}/index.html`).includes('data-entry')) assert.ok(!home.includes(`/${part}/"`), part);
+  }
 });
 
 test('drafts stay off the site', () => {

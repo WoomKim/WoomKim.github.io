@@ -1,5 +1,36 @@
 [
-  { "id": "first", "date": "2026-12-01", "text": "the news you want people to see first goes here" },
-  { "id": "award", "date": "2026-10-01", "text": "a competition or an award goes here" },
-  { "id": "lab", "date": "2026-01-01", "text": "I joined SecAI Lab as an undergraduate researcher" }
+  {
+    "id": "acdc-2026",
+    "date": "2026-12-02",
+    "title": "Special Prize at ACDC 2026",
+    "detail": "NAVER Cloud CEO Award at the AI Cyber Defense Contest, with team BombTEE.",
+    "link": {
+      "label": "Article by ZDNet Korea",
+      "href": "https://n.news.naver.com/article/092/0002447894?sid=105"
+    },
+    "image": "./images/acdc-2026.webp",
+    "imageAlt": "Team BombTEE on stage at the ACDC 2026 award ceremony"
+  },
+  {
+    "id": "kcc-2026",
+    "date": "2026-06-23",
+    "title": "Poster at KCC 2026",
+    "detail": "A survey of tool poisoning attacks on MCP and the defenses against them.",
+    "link": {
+      "label": "Read more",
+      "href": "/research/#mcp-tool-poisoning"
+    }
+  },
+  {
+    "id": "lab",
+    "date": "2026-01-01",
+    "title": "Joined SecAI Lab",
+    "detail": "Undergraduate researcher in AI security at Sungkyunkwan University."
+  },
+  {
+    "id": "skku",
+    "date": "2021-03-01",
+    "title": "Entered Sungkyunkwan University",
+    "detail": "Undergraduate in Computer Science and Engineering."
+  }
 ]

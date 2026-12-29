@@ -14,6 +14,7 @@ const format = (options: Intl.DateTimeFormatOptions) => (day: string) =>
 
 export const fullDate = format({ year: 'numeric', month: 'short', day: 'numeric' });
 export const monthName = format({ year: 'numeric', month: 'long' });
+export const shortMonth = format({ year: 'numeric', month: 'short' });
 
 const newestFirst = (a: { id: string; data: { date: string } }, b: { id: string; data: { date: string } }) =>
   b.data.date.localeCompare(a.data.date) || a.id.localeCompare(b.id);
@@ -24,10 +25,6 @@ export async function getPosts(): Promise<Post[]> {
 
 export async function getNews(): Promise<News[]> {
   return (await getCollection('news')).sort(newestFirst);
-}
-
-export async function getProjects() {
-  return (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 }
 
 export async function getPapers() {

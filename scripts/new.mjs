@@ -1,6 +1,6 @@
 // Starts a new post, or saves an article.
 //
-//   npm run new -- post "How the project was made"
+//   npm run new -- post "Notes on a paper"
 //   npm run new -- news https://example.com/article
 //   npm run new -- news https://example.com/article "My own title"
 
@@ -75,7 +75,7 @@ if (kind === 'post') {
     [
       `title: ${JSON.stringify(title)}`,
       `date: ${today}`,
-      'kind: Project # Paper note, Project, Talk or Tutorial',
+      'kind: Paper note # Paper note, Talk or Tutorial',
       'summary: One or two sentences.',
       'topics: []',
       'draft: true # Delete this line to put the post on the site',
