@@ -118,18 +118,14 @@ const kinds = [...new Set(news.map((item) => item.data.kind))];
     text-underline-offset: 0.16em;
   }
 
-  .brief .sheet,
-  .brief .day {
-    --tone: var(--line);
-  }
-
-  .brief [data-tone='0'] { --tone: #ff9d8c; }
-  .brief [data-tone='1'] { --tone: #ffc27a; }
-  .brief [data-tone='2'] { --tone: #f4e07a; }
-  .brief [data-tone='3'] { --tone: #8effc9; }
-  .brief [data-tone='4'] { --tone: #93caff; }
-  .brief [data-tone='5'] { --tone: #c6adff; }
-  .brief [data-tone='6'] { --tone: #eab9d6; }
+  /* The week runs from dark on Sunday to light on Saturday, in the greys of the site. */
+  .brief [data-tone='0'] { --tone: #20242b; }
+  .brief [data-tone='1'] { --tone: #292e36; }
+  .brief [data-tone='2'] { --tone: #333841; }
+  .brief [data-tone='3'] { --tone: #3d434d; }
+  .brief [data-tone='4'] { --tone: #474e59; }
+  .brief [data-tone='5'] { --tone: #515865; }
+  .brief [data-tone='6'] { --tone: #5c6371; }
 
   .calendar {
     padding-bottom: 28px;
@@ -188,28 +184,25 @@ const kinds = [...new Set(news.map((item) => item.data.kind))];
 
   .calendar button.day {
     background: var(--tone);
-    color: #0e0f12;
+    color: var(--ink);
   }
 
   .calendar button.day:hover {
-    font-weight: 600;
+    color: var(--mint);
   }
 
   .calendar button.day[aria-current] {
     background: var(--ink);
+    color: var(--bg);
     font-weight: 700;
   }
 
   .brief .sheet {
     margin: 0 calc(-1 * clamp(0px, 2vw, 28px));
     padding: clamp(20px, 3vw, 40px);
-    background: var(--tone);
-    color: #0e0f12;
+    background: linear-gradient(var(--tone), var(--panel) 420px, var(--bg));
+    color: #e2e5ea;
     scroll-margin-top: 12px;
-  }
-
-  .brief .sheet :focus-visible {
-    outline-color: #0e0f12;
   }
 
   .sheet-head {
@@ -224,6 +217,7 @@ const kinds = [...new Set(news.map((item) => item.data.kind))];
     line-height: 0.9;
     font-weight: 400;
     letter-spacing: -0.06em;
+    color: var(--ink);
     font-variant-numeric: tabular-nums;
   }
 
@@ -244,6 +238,7 @@ const kinds = [...new Set(news.map((item) => item.data.kind))];
   }
 
   .languages button[aria-pressed='true'] {
+    color: var(--mint);
     font-weight: 700;
     text-decoration: underline;
     text-decoration-thickness: 2px;
@@ -285,7 +280,7 @@ const kinds = [...new Set(news.map((item) => item.data.kind))];
   }
 
   .stories a {
-    color: inherit;
+    color: var(--ink);
   }
 
   .stories li p {
@@ -295,7 +290,7 @@ const kinds = [...new Set(news.map((item) => item.data.kind))];
 
   .stories li .from {
     font-size: 16px;
-    color: #33353b;
+    color: #b4bac5;
   }
 
   @media (max-width: 760px) {
