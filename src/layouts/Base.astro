@@ -16,6 +16,14 @@ interface Props {
 
 const { title, description = site.description, section, home = false, article = false } = Astro.props;
 // Computer science is in the menu from the start, but search engines wait for the first post.
+const icons = {
+  mail: '<path d="M1.5 3.5h13v9h-13zM1.5 4l6.5 5 6.5-5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>',
+  scholar: '<path d="M8 1 0 6.5l3 2.1V12c1.200 1.900 3 3 5 3s3.800-1.100 5-3V8.600l3-2.100z"/>',
+  github:
+    '<path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>',
+  page: '<path d="M3 1.500h6.500l3.500 3.500v9.500h-10zM5.500 8h5M5.500 11h5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>',
+  feed: '<path d="M2.500 2.500a11 11 0 0 1 11 11M2.500 7a6.500 6.500 0 0 1 6.500 6.500" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="3.500" cy="12.500" r="1.300"/>',
+};
 const hasPosts = (await getPosts()).length > 0;
 const hasNews = (await getNews()).length > 0;
 const empty = section === 'computer-science' && !hasPosts;
@@ -23,10 +31,12 @@ const fullTitle = title ? `${title} | ${site.name}` : site.name;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const here = (name: string) => (section === name ? 'page' : undefined);
 const contacts = [
-  site.email && { label: site.email, href: `mailto:${site.email}` },
-  site.github && { label: 'GitHub', href: site.github },
-  site.scholar && { label: 'Google Scholar', href: site.scholar },
-].filter(Boolean) as { label: string; href: string }[];
+  site.email && { label: 'Email', href: `mailto:${site.email}`, icon: 'mail' },
+  site.scholar && { label: 'Scholar', href: site.scholar, icon: 'scholar' },
+  site.github && { label: 'GitHub', href: site.github, icon: 'github' },
+  { label: 'Résumé', href: url('/resume/'), icon: 'page' },
+  (hasPosts || hasNews) && { label: 'RSS', href: url('/rss.xml'), icon: 'feed' },
+].filter(Boolean) as { label: string; href: string; icon: keyof typeof icons }[];
 ---
 
 <!doctype html>
@@ -61,19 +71,17 @@ const contacts = [
     }
     <main><slot /></main>
     <footer class="site-foot">
-      <div>
-        <nav aria-label="Contact">
-          {contacts.map(({ label, href }) => <a href={href}>{label}</a>)}
-          <a href={url('/resume/')}>Résumé</a>
-        </nav>
+      <p>© {new Date().getFullYear()} {site.name}</p>
+      <nav aria-label="Contact">
         {
-          (hasPosts || hasNews) && (
-            <nav aria-label="Feeds">
-              <a href={url('/rss.xml')}>RSS</a>
-            </nav>
-          )
+          contacts.map(({ label, href, icon }) => (
+            <a href={href}>
+              <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true" set:html={icons[icon]} />
+              {label}
+            </a>
+          ))
         }
-      </div>
+      </nav>
     </footer>
     <script>
       import '../scripts/site.ts';
