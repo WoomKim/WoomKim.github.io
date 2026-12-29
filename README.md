@@ -15,7 +15,7 @@ npm run dev
 
 ## 무엇이 어디에 있나
 
-글과 뉴스는 비어 있습니다. 하나라도 넣으면 메뉴와 첫 화면에 저절로 나타납니다.
+첫 화면의 computer science를 누르면 사이드 프로젝트와 공부 기록이 보입니다. 지금은 비어 있고, 하나라도 넣으면 첫 화면에도 최근 글이 나타납니다.
 
 | 바꿀 내용 | 파일 |
 | --- | --- |
@@ -24,7 +24,7 @@ npm run dev
 | 첫 화면의 Highlights | `content/highlights.json` |
 | 논문 포스터와 수상 사진 | `content/images/` |
 | 이력서 | `content/resume.json` |
-| 글 | `content/writing/` |
+| 사이드 프로젝트와 공부 기록 | `content/computer-science/` |
 | 직접 저장한 기사 | `content/news/` |
 | 매일 뉴스 달력 | `personal_assistant` 저장소의 `docs/data/`에서 바로 읽음 (주소는 `site.config.mjs`의 `briefings`) |
 | 첫 화면의 큰 문장 | `src/pages/index.astro` |
@@ -51,15 +51,16 @@ npm run new -- news https://example.com/article "기사 제목"
 
 `---` 아래에 내용을 쓰면 그 기사에 따로 페이지가 생깁니다. 비워 두면 제목이 원문으로 바로 연결됩니다.
 
-## 글 쓰기
+## 사이드 프로젝트와 공부 기록 쓰기
 
 ```bash
-npm run new -- post "Notes on a paper"
+npm run new -- post "제목"
 ```
 
-`content/writing/`에 초안이 생깁니다. 다 쓰고 나서 `draft: true` 줄을 지워야 사이트에 올라갑니다.
+`content/computer-science/`에 초안이 생깁니다. 다 쓰고 나서 `draft: true` 줄을 지워야 사이트에 올라갑니다.
 
-- `kind`: `Paper note`, `Talk`, `Tutorial` 중 하나
+- `link`: 프로젝트의 GitHub 주소 (선택)
+- `kind`: `Side project`, `Study note`, `Paper note`, `Talk`, `Tutorial` 중 하나
 - `topics`: `site.config.mjs`의 주제 목록에 있는 것만
 - `paper`: 논문의 `id`. 적어 두면 글과 연구 페이지가 서로 연결됩니다.
 - `cover`: 대표 이미지. 글 파일 옆에 이미지를 두고 `./image.png`처럼 적습니다.

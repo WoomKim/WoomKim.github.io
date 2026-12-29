@@ -1,6 +1,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 
-export type Post = CollectionEntry<'writing'>;
+export type Post = CollectionEntry<'posts'>;
 export type News = CollectionEntry<'news'>;
 
 /** Adds the base path, so links also work at name.github.io/repo/. */
@@ -20,7 +20,7 @@ const newestFirst = (a: { id: string; data: { date: string } }, b: { id: string;
   b.data.date.localeCompare(a.data.date) || a.id.localeCompare(b.id);
 
 export async function getPosts(): Promise<Post[]> {
-  return (await getCollection('writing', ({ data }) => !data.draft)).sort(newestFirst);
+  return (await getCollection('posts', ({ data }) => !data.draft)).sort(newestFirst);
 }
 
 export async function getNews(): Promise<News[]> {

@@ -36,7 +36,7 @@ const notesFor = (id: string) => posts.filter((post) => post.data.paper?.id === 
                 {data.pdf && <a href={url(data.pdf)}>PDF</a>}
                 {data.slides && <a href={url(data.slides)}>Slides</a>}
                 {notesFor(id).map((post) => (
-                  <a href={url(`/writing/${post.id}/`)}>{post.data.kind === 'Paper note' ? 'Notes' : post.data.kind}</a>
+                  <a href={url(`/computer-science/${post.id}/`)}>{post.data.kind === 'Paper note' ? 'Notes' : post.data.kind}</a>
                 ))}
                 {data.bibtex && (
                   <button type="button" data-copy={data.bibtex} data-needs-js>

@@ -7,20 +7,20 @@ const posts = await getPosts();
 const kinds = [...new Set(posts.map((post) => post.data.kind))];
 ---
 
-<Base title="Writing" section="writing">
-  <h1 class="hidden-title">Writing</h1>
-  {posts.length === 0 && <p>Nothing here yet.</p>}
+<Base title="Computer science" section="computer-science" description="Side projects and study notes by Woomin Kim.">
+  <h1 class="hidden-title">Computer science</h1>
+  {posts.length === 0 && <p class="soon">Side projects and study notes. Nothing here yet.</p>}
   <div hidden={posts.length === 0} data-list="posts" data-index={url('/search.json')} data-keep-url>
-    <Filters label="Search writing" kinds={kinds} topics={countTopics(posts)} only="Saved" />
+    <Filters label="Search projects and notes" kinds={kinds} topics={countTopics(posts)} only="Saved" />
     {
       byMonth(posts).map((month) => (
         <section data-month>
           <h2 class="group">{month.label}</h2>
           {month.items.map((post) => (
-            <article class="entry" data-entry={`writing/${post.id}`} data-kind={post.data.kind} data-topics={post.data.topics.join('|')}>
+            <article class="entry" data-entry={`computer-science/${post.id}`} data-kind={post.data.kind} data-topics={post.data.topics.join('|')}>
               <div>
                 <h3>
-                  <a href={url(`/writing/${post.id}/`)}>{post.data.title}</a>
+                  <a href={url(`/computer-science/${post.id}/`)}>{post.data.title}</a>
                 </h3>
                 <p class="meta">
                   <span>{post.data.kind}</span>
@@ -30,7 +30,7 @@ const kinds = [...new Set(posts.map((post) => post.data.kind))];
                 </p>
               </div>
               <div class="actions" data-needs-js>
-                <button type="button" class="quiet" data-save={`writing/${post.id}`} data-on="Saved" data-off="Save" aria-label={`Save ${post.data.title}`}>
+                <button type="button" class="quiet" data-save={`computer-science/${post.id}`} data-on="Saved" data-off="Save" aria-label={`Save ${post.data.title}`}>
                   Save
                 </button>
               </div>
@@ -41,3 +41,9 @@ const kinds = [...new Set(posts.map((post) => post.data.kind))];
     }
   </div>
 </Base>
+
+<style>
+  .soon {
+    font-size: 22px;
+  }
+</style>

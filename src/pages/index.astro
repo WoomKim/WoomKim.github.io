@@ -13,9 +13,9 @@ const joined = new Intl.ListFormat('en').formatToParts(site.interests);
 // These show up by themselves once there is a post or a saved article.
 const lists = [
   {
-    name: 'Writing',
-    href: url('/writing/'),
-    rows: posts.slice(0, 3).map((p) => ({ date: p.data.date, text: p.data.title, href: url(`/writing/${p.id}/`) })),
+    name: 'Projects and notes',
+    href: url('/computer-science/'),
+    rows: posts.slice(0, 3).map((p) => ({ date: p.data.date, text: p.data.title, href: url(`/computer-science/${p.id}/`) })),
   },
   {
     name: 'Saved articles',
@@ -27,8 +27,7 @@ const lists = [
 
 <Base home>
   <h1 class="words">
-    I’m <a href={url('/resume/')}>{site.name}</a>, and I study computer science at Sungkyunkwan University. I look for{' '}
-    <a class="lit" href={url('/research/')}>where AI breaks</a>, then work out how to keep it standing.
+    I’m <a href={url('/resume/')}>{site.name}</a>. I study <a class="lit" href={url('/computer-science/')}>computer science</a> at Sungkyunkwan University, <a class="lit" href={url('/research/')}>research</a> AI and security, and follow the <a class="lit" href={url('/news/')}>news</a> in both.
   </h1>
 
   <section class="row">

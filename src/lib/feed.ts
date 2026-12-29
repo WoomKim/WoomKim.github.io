@@ -3,14 +3,14 @@ import type { APIContext } from 'astro';
 import site from '../../site.config.mjs';
 import { getNews, getPosts, newsHref, url } from './site';
 
-type Part = 'writing' | 'news';
+type Part = 'posts' | 'news';
 
 export async function feed(context: APIContext, title: string, parts: Part[]) {
-  const posts = parts.includes('writing')
+  const posts = parts.includes('posts')
     ? (await getPosts()).map(({ id, data }) => ({
         title: data.title,
         description: data.summary,
-        link: url(`/writing/${id}/`),
+        link: url(`/computer-science/${id}/`),
         date: data.date,
         categories: [data.kind, ...data.topics],
       }))

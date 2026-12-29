@@ -8,17 +8,17 @@ interface Props {
   title?: string;
   description?: string;
   /** The word that lights up in the menu sentence. */
-  section?: 'research' | 'writing' | 'news' | 'resume';
+  section?: 'research' | 'computer-science' | 'news' | 'resume';
   /** The first page has a bigger sentence of its own. */
   home?: boolean;
   article?: boolean;
 }
 
 const { title, description = site.description, section, home = false, article = false } = Astro.props;
-// Writing joins the menu once there is a post. News is filled every morning.
-const hasWriting = (await getPosts()).length > 0;
+// Computer science is in the menu from the start, but search engines wait for the first post.
+const hasPosts = (await getPosts()).length > 0;
 const hasNews = (await getNews()).length > 0;
-const empty = section === 'writing' && !hasWriting;
+const empty = section === 'computer-science' && !hasPosts;
 const fullTitle = title ? `${title} | ${site.name}` : site.name;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const here = (name: string) => (section === name ? 'page' : undefined);
@@ -55,9 +55,7 @@ const contacts = [
     {
       !home && (
         <nav class="menu" aria-label="Main">
-          <a href={url('/')}>{site.name}</a> does <a href={url('/research/')} aria-current={here('research')}>research</a>
-          {hasWriting && <>, writes <a href={url('/writing/')} aria-current={here('writing')}>notes</a></>}
-          {', '}keeps up with the <a href={url('/news/')} aria-current={here('news')}>news</a>, and the path so far is in the <a href={url('/resume/')} aria-current={here('resume')}>résumé</a>.
+          <a href={url('/')}>{site.name}</a> studies <a href={url('/computer-science/')} aria-current={here('computer-science')}>computer science</a>, does <a href={url('/research/')} aria-current={here('research')}>research</a> and keeps up with the <a href={url('/news/')} aria-current={here('news')}>news</a>. The path so far is in the <a href={url('/resume/')} aria-current={here('resume')}>résumé</a>.
         </nav>
       )
     }
@@ -69,7 +67,7 @@ const contacts = [
           <a href={url('/resume/')}>Résumé</a>
         </nav>
         {
-          (hasWriting || hasNews) && (
+          (hasPosts || hasNews) && (
             <nav aria-label="Feeds">
               <a href={url('/rss.xml')}>RSS</a>
             </nav>

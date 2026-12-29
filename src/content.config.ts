@@ -19,15 +19,18 @@ const day = z.preprocess(
 
 const topics = z.array(z.enum(site.topics as [string, ...string[]])).default([]);
 
-const writing = defineCollection({
-  loader: glob({ base: './content/writing', pattern: '**/*.md' }),
+// Side projects and study notes. They show on the page behind "computer science".
+const posts = defineCollection({
+  loader: glob({ base: './content/computer-science', pattern: '**/*.md' }),
   schema: ({ image }) =>
     z.object({
       title: z.string().min(1),
       date: day,
-      kind: z.enum(['Paper note', 'Talk', 'Tutorial']),
+      kind: z.enum(['Side project', 'Study note', 'Paper note', 'Talk', 'Tutorial']),
       summary: z.string().min(1).max(300),
       topics,
+      // Where the project itself lives, such as its GitHub page.
+      link: z.url().optional(),
       cover: image().optional(),
       coverAlt: z.string().default(''),
       // Connect a post to a paper by its id. The link then shows on both pages.
@@ -96,4 +99,4 @@ const resume = defineCollection({
   }),
 });
 
-export const collections = { writing, news, papers, highlights, resume };
+export const collections = { posts, news, papers, highlights, resume };

@@ -11,7 +11,7 @@ const pages = files.filter((file) => file.endsWith('.html'));
 const read = (file) => readFileSync(path.join(dist, file), 'utf8');
 
 test('every page in the menu exists', () => {
-  for (const page of ['', 'research/', 'writing/', 'news/', 'resume/']) {
+  for (const page of ['', 'research/', 'computer-science/', 'news/', 'resume/']) {
     assert.ok(pages.includes(`${page}index.html`), `/${page} is missing`);
   }
 });
@@ -54,21 +54,19 @@ test('sentences keep the spaces around their links', () => {
 
 test('feeds list every post and news item', () => {
   const count = (file) => (read(file).match(/<item>/g) ?? []).length;
-  assert.equal(count('rss.xml'), count('writing/rss.xml') + count('news/rss.xml'));
+  assert.equal(count('rss.xml'), count('computer-science/rss.xml') + count('news/rss.xml'));
 });
 
-test('there is no projects page, and empty writing stays out of the menu', () => {
-  assert.ok(!pages.some((page) => page.startsWith('code/')));
-  const home = read('index.html');
-  const filled = readdirSync(path.join(dist, 'writing'), { withFileTypes: true }).some((entry) => entry.isDirectory());
-  if (!filled) assert.ok(!home.includes('/writing/"'));
+test('the first page leads to computer science, and there is no separate projects page', () => {
+  assert.ok(!pages.some((page) => /^(code|projects|writing)\//.test(page)));
+  assert.match(read('index.html'), /<h1[^>]*>[\s\S]*?href="[^"]*\/computer-science\/"[^>]*>computer science<\/a>[\s\S]*?<\/h1>/);
 });
 
 test('drafts stay off the site', () => {
-  const folder = path.resolve(import.meta.dirname, '../content/writing');
+  const folder = path.resolve(import.meta.dirname, '../content/computer-science');
   for (const file of readdirSync(folder, { recursive: true })) {
     if (!file.endsWith('.md') || !/^draft:\s*true/m.test(readFileSync(path.join(folder, file), 'utf8').split('\n---')[0])) continue;
-    assert.ok(!existsSync(path.join(dist, 'writing', file.slice(0, -3))), `${file} is a draft`);
+    assert.ok(!existsSync(path.join(dist, 'computer-science', file.slice(0, -3))), `${file} is a draft`);
   }
 });
 

@@ -70,14 +70,15 @@ async function save(folder, name, lines, body) {
 if (kind === 'post') {
   const title = rest.join(' ').trim() || stop('Add a title: npm run new -- post "Title"');
   await save(
-    'writing',
+    'computer-science',
     slug(title),
     [
       `title: ${JSON.stringify(title)}`,
       `date: ${today}`,
-      'kind: Paper note # Paper note, Talk or Tutorial',
+      'kind: Study note # Side project, Study note, Paper note, Talk or Tutorial',
       'summary: One or two sentences.',
       'topics: []',
+      '# link: https://github.com/WoomKim/project # Remove the first # to link the project itself',
       'draft: true # Delete this line to put the post on the site',
     ],
     '\nWrite here.\n',
