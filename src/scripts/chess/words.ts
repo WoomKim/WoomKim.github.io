@@ -76,7 +76,7 @@ const ko = {
     '부활: 지금 내 진영에서 잃은 기물 하나를 되살려요. 기물은 첫 줄, 폰은 둘째 줄 빈칸에 놓고 1번 이동해요. 되살릴 게 없으면 1번 이동만 해요.',
     '서든데스: 양쪽 모두 킹만 남거나 40턴 동안 킹 공격이 없으면 시작돼요. 이후 매 라운드 양쪽 목숨이 1씩 줄어요. 동시에 0이 되면 마지막으로 킹을 공격한 쪽이 이기고, 그런 적이 없으면 무승부예요.',
     '캐슬링 가능 (킹이 공격받는 중이거나 지나가는 칸이 공격받으면 불가). 앙파상은 상대 폰이 두 칸 전진한 바로 다음 턴에만 가능해요. 폰은 끝 줄에서 퀸이 돼요.',
-    '조작: 클릭이나 드래그로 이동, 우클릭 드래그로 화살표, 칸 우클릭으로 위험 표시. 표시는 기물이 움직이면 사라져요.',
+    '조작: 클릭이나 드래그로 이동, 우클릭 드래그로 화살표, 칸 우클릭으로 위험 표시. 휴대폰에서는 칸을 길게 누르면 위험 표시, 길게 누른 채 끌면 화살표가 돼요. 표시는 기물이 움직이면 사라져요.',
   ],
   says: {
     newGame: (who: string, c: string) => `새 게임 시작. ${who}: ${c}`,
@@ -182,7 +182,7 @@ const en: Words = {
     'Revive: bring back one piece your current side has lost. Pieces go on your back rank, pawns on your second rank (empty squares only), then 1 move. With nothing to revive, you just get 1 move.',
     'Sudden death: starts when only the kings remain or after 40 turns with no king hit. Then both players lose 1 life every round. If both hit 0 together, whoever last hit a king wins; if nobody ever did, it is a draw.',
     'Castling is allowed (not out of, or through, an attacked square). En passant only on the turn right after a double pawn push. Pawns promote to a queen.',
-    'Controls: click or drag to move, right-drag to draw arrows, right-click a square to mark danger. Marks clear after a move.',
+    'Controls: click or drag to move, right-drag to draw arrows, right-click a square to mark danger. On a phone, hold a square to mark danger, or hold and drag to draw an arrow. Marks clear after a move.',
   ],
   says: {
     newGame: (who, c) => `New game. ${who}: ${c}`,

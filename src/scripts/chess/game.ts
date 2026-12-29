@@ -40,6 +40,8 @@ interface Game {
 }
 
 const SUDDEN_AFTER = 40;
+/** How long a finger rests on a square before it draws. */
+const HOLD = 450;
 const LANGUAGE = 'augchess-lang';
 const GLYPH: Record<Kind, string> = { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟\uFE0E' };
 const SYMBOL = { num: '', reverse: '⇄', skip: '⊘', wild: '?', heal: '♥\uFE0E', revive: '✚\uFE0E' };
@@ -360,35 +362,51 @@ if (box) {
   };
 
   let marking: Spot | null = null;
-  let held: { from: Spot; x: number; y: number; ghost: HTMLElement | null; round: number } | null = null;
+  let held: { from: Spot; x: number; y: number; ghost: HTMLElement | null; round: number; hold: number } | null = null;
 
   boardEl.addEventListener('contextmenu', (e) => e.preventDefault());
+  // A held finger draws, so the page must not scroll under it.
+  boardEl.addEventListener('touchmove', (e) => marking && e.cancelable && e.preventDefault(), { passive: false });
   boardEl.addEventListener('pointerdown', (e) => {
+    if (!e.isPrimary) return;
     const spot = spotAt(e);
     if (!spot) return;
     if (e.button === 2) marking = spot;
     if (e.button !== 0 || held) return;
     e.preventDefault();
-    held = { from: spot, x: e.clientX, y: e.clientY, ghost: null, round };
+    held = { from: spot, x: e.clientX, y: e.clientY, ghost: null, round, hold: 0 };
+    if (e.pointerType !== 'mouse') {
+      held.hold = window.setTimeout(() => {
+        letGo();
+        marking = spot;
+        target(spot);
+      }, HOLD);
+    }
     boardEl.setPointerCapture(e.pointerId);
   });
   boardEl.addEventListener('pointermove', (e) => {
+    if (!e.isPrimary) return;
+    if (marking && e.pointerType !== 'mouse') target(spotAt(e));
     if (!held) return;
+    if (Math.hypot(e.clientX - held.x, e.clientY - held.y) >= 6) clearTimeout(held.hold);
     const piece = G.board[held.from[0]][held.from[1]];
     if (!held.ghost) {
       if (!canAct() || piece?.[0] !== mine() || Math.hypot(e.clientX - held.x, e.clientY - held.y) < 6) return;
       G.sel = G.dragFrom = held.from;
       render();
-      held.ghost = make('span', `pc ghost ${piece[0]}`, GLYPH[piece[1] as Kind]);
+      held.ghost = make('span', `pc ghost ${piece[0]}${e.pointerType === 'mouse' ? '' : ' touch'}`, GLYPH[piece[1] as Kind]);
       held.ghost.style.fontSize = `${(boardEl.clientWidth / 8) * 0.82}px`;
       box.append(held.ghost);
     }
     held.ghost.style.left = `${e.clientX}px`;
     held.ghost.style.top = `${e.clientY}px`;
+    target(spotAt(e));
   });
   boardEl.addEventListener('pointerup', (e) => {
+    if (!e.isPrimary) return;
     const spot = spotAt(e);
-    if (e.button === 2) {
+    if (e.button === 2 || marking) {
+      target(null);
       if (marking && spot) {
         if (same(marking, ...spot)) toggle(notes.marks, spot);
         else toggle(notes.arrows, [...marking, ...spot]);
@@ -405,13 +423,23 @@ if (box) {
     if (m) doMove(m);
     else render();
   });
-  boardEl.addEventListener('pointercancel', () => {
+  boardEl.addEventListener('pointercancel', (e) => {
+    if (!e.isPrimary) return;
+    marking = null;
+    target(null);
     if (letGo()) render();
   });
+  /** Shows which square the finger or the piece is over. */
+  function target(spot: Spot | null) {
+    boardEl.querySelectorAll('.over').forEach((el) => el.classList.remove('over'));
+    if (spot) boardEl.querySelector(`[data-square="${square(...spot)}"]`)?.classList.add('over');
+  }
   function letGo() {
     const was = held;
     held = null;
+    clearTimeout(was?.hold);
     was?.ghost?.remove();
+    target(null);
     G.dragFrom = null;
     return was;
   }
@@ -445,6 +473,8 @@ if (box) {
       el.dataset.square = square(r, c);
       el.classList.toggle('dark', (r + c) % 2 === 1);
       el.classList.toggle('last', !!G.last && ((G.last.fr === r && G.last.fc === c) || (G.last.tr === r && G.last.tc === c)));
+      // Only a piece that can be dragged stops the page from scrolling.
+      el.classList.toggle('mine', canAct() && piece?.[0] === col);
       el.classList.toggle('sel', same(from, r, c));
       el.classList.toggle('danger', danger.some((s) => same(s, r, c)));
       el.setAttribute('aria-label', square(r, c) + (piece ? ` ${t.color[piece[0] as Color]} ${t.pieces[piece[1] as Kind]}` : ''));

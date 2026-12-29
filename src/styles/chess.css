@@ -115,8 +115,8 @@
   container-type: inline-size;
   border-radius: 4px;
   overflow: hidden;
-  touch-action: none;
   user-select: none;
+  -webkit-touch-callout: none;
   -webkit-user-select: none;
 }
 
@@ -135,6 +135,19 @@
 .chess .sq.dark {
   background: #6b717e;
   color: #d3d7de;
+}
+
+.chess .sq,
+.chess .btn {
+  touch-action: pan-y pinch-zoom;
+}
+
+.chess .sq.mine {
+  touch-action: none;
+}
+
+.chess .sq.over {
+  box-shadow: inset 0 0 0 0.9cqw var(--mint);
 }
 
 .chess .sq > * {
@@ -190,6 +203,11 @@
   z-index: 50;
   transform: translate(-50%, -55%);
   pointer-events: none;
+}
+
+/* Above the finger, where it can be seen. */
+.chess .pc.ghost.touch {
+  transform: translate(-50%, -105%) scale(1.35);
 }
 
 .chess .dot,
@@ -573,6 +591,76 @@
   .chess .slot {
     width: 104px;
     height: 150px;
+  }
+}
+
+/* Phones: the board reaches the edges, and the card sits right under it on the same screen. */
+@media (max-width: 600px) {
+  .chess {
+    gap: 6px;
+  }
+
+  .chess .play {
+    --side: clamp(22px, 6.9vw, 88px);
+    margin: 0 calc(8px - var(--side));
+  }
+
+  .chess .player {
+    min-height: 40px;
+    padding: 0 6px;
+  }
+
+  .chess .hand {
+    gap: 16px;
+    min-height: 152px;
+    padding: 4px 0 12px;
+    align-items: start;
+  }
+
+  .chess .slot {
+    width: 84px;
+    height: 122px;
+  }
+
+  .chess .big {
+    font-size: 50px;
+  }
+
+  .chess .what {
+    font-size: 13px;
+  }
+
+  .chess .status {
+    font-size: 18px;
+  }
+
+  .chess .left {
+    min-height: 28px;
+  }
+
+  .chess .meta {
+    padding-top: 6px;
+    font-size: 14px;
+  }
+
+  .chess .notes {
+    padding-top: 20px;
+  }
+}
+
+/* A phone on its side: the whole board fits, with the card next to it. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .chess {
+    grid-template-columns: calc(100dvh - 92px) minmax(0, 1fr);
+    gap: 6px 24px;
+  }
+
+  .chess .player {
+    min-height: 40px;
+  }
+
+  .chess .hand {
+    padding-top: 0;
   }
 }
 
