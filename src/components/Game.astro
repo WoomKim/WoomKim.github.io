@@ -47,13 +47,47 @@
     cursor: pointer;
   }
 
-  .egg .tools button:hover {
-    background: #363c48;
+  @media (hover: hover) {
+    .egg .tools button:hover {
+      background: #363c48;
+    }
   }
 
   .egg .tools b {
     display: block;
     color: var(--ink);
     font-weight: 600;
+  }
+
+  /* All three tools should fit on a phone, upright or sideways. */
+  @media (max-width: 760px), (max-height: 500px) {
+    .egg .score {
+      padding-top: 4px;
+      font-size: 18px;
+    }
+
+    .egg .tools {
+      padding-top: 10px;
+    }
+
+    .egg .tools button {
+      padding: 10px 12px;
+      font-size: 16px;
+      line-height: 1.4;
+    }
+  }
+
+  @media (max-height: 500px) and (min-width: 600px) {
+    #poisoned-tool {
+      width: calc(100vw - 32px);
+    }
+
+    .egg .tools:not(:empty) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .egg .tools button {
+      display: block;
+    }
   }
 </style>

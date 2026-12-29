@@ -100,7 +100,11 @@ function start(root: HTMLElement) {
       drawCalendar();
       button.setAttribute('aria-expanded', String(open));
     });
-    sentence.replaceChildren(words[lang].before, button, words[lang].after);
+    // The mark or particle after the date never starts a line of its own.
+    const after = words[lang].after;
+    const together = make('span', 'together');
+    together.append(button, after[0]);
+    sentence.replaceChildren(words[lang].before, together, after.slice(1));
   };
 
   const drawCalendar = () => {
