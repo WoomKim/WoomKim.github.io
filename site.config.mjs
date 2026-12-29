@@ -6,7 +6,7 @@ export default {
   description:
     'Woomin Kim studies computer science at Sungkyunkwan University and researches AI and security at SecAI Lab.',
 
-  email: '',
+  email: 'mattroom0106@gmail.com',
   github: 'https://github.com/WoomKim',
   linkedin: 'https://www.linkedin.com/in/%EC%9A%B0%EB%AF%BC-%EA%B9%80-995b263b3/',
   scholar: '',
