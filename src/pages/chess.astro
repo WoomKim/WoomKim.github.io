@@ -1,16 +1,26 @@
 ---
-// 증강체스 (Augmented Chess). The rules are in src/scripts/chess/rules.ts and the text is in words.ts.
+// Uno Chess. The rules are in src/scripts/chess/rules.ts and the text is in words.ts.
+import { getCollection, getEntry, render } from 'astro:content';
 import '../styles/chess.css';
 import Base from '../layouts/Base.astro';
-import { url } from '../lib/site';
+import { fullDate, url } from '../lib/site';
 import { ELOS } from '../scripts/chess/stockfish';
+
+// The story of the game: content/uno-chess/
+const about = await getEntry('chessAbout', 'about');
+const About = about?.body?.trim() ? (await render(about)).Content : null;
+const updates = await Promise.all(
+  (await getCollection('chessUpdates', ({ data }) => !data.draft))
+    .sort((a, b) => b.data.date.localeCompare(a.data.date) || b.id.localeCompare(a.id))
+    .map(async (entry) => ({ ...entry.data, Content: (await render(entry)).Content })),
+);
 ---
 
-<Base title="Augmented Chess" section="computer-science" description="Chess with a deck of cards: each card decides how many moves you get, and each player has three lives. Play against the computer or a friend.">
+<Base title="Uno Chess" section="computer-science" description="Chess with a deck of cards: each card decides how many moves you get, and each player has three lives. Play against the computer or a friend.">
   <noscript><p>This game needs JavaScript.</p></noscript>
   <div class="chess" data-chess data-engine={url('/stockfish/stockfish-19-lite-single.js')} data-needs-js>
     <header>
-      <h1 data-word="title">Augmented Chess</h1>
+      <h1 data-word="title">Uno Chess</h1>
       <div class="langs">
         <button type="button" lang="ko" data-language="ko">한국어</button>
         <button type="button" lang="en" data-language="en">English</button>
@@ -70,6 +80,27 @@ import { ELOS } from '../scripts/chess/stockfish';
         <summary data-word="log"></summary>
         <ul class="log" data-part="log"></ul>
       </details>
+    </div>
+
+    <div class="notes">
+      <section>
+        <h2 data-word="why">Why I made it</h2>
+        <div class="text">{About ? <About /> : <p data-word="notYet">Not written yet.</p>}</div>
+      </section>
+      <section>
+        <h2 data-word="updates">Updates</h2>
+        <div class="text">
+          {
+            updates.map(({ title, date, Content }) => (
+              <article>
+                <time datetime={date}>{fullDate(date)}</time>
+                <h3>{title}</h3>
+                <Content />
+              </article>
+            ))
+          }
+        </div>
+      </section>
     </div>
 
     <dialog class="egg" data-part="result" aria-labelledby="chess-result">

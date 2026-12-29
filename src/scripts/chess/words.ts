@@ -4,8 +4,8 @@ import type { CardType, Color, Kind } from './rules';
 export type Lang = 'ko' | 'en';
 
 const ko = {
-  title: '증강체스',
-  engine: { loading: '스톡피시 불러오는 중', ready: '상대: 스톡피시 19 (난이도는 스톡피시의 Elo 설정이에요. 일반 체스 기준이라 증강체스에서는 다를 수 있어요.)', missing: '상대: 내장 AI (스톡피시를 불러오지 못함)' },
+  title: '우노 체스',
+  engine: { loading: '스톡피시 불러오는 중', ready: '상대: 스톡피시 19 (난이도는 스톡피시의 Elo 설정이에요. 일반 체스 기준이라 우노 체스에서는 다를 수 있어요.)', missing: '상대: 내장 AI (스톡피시를 불러오지 못함)' },
   you: '나',
   ai: 'AI',
   p1: '플레이어 1',
@@ -39,13 +39,16 @@ const ko = {
   newGame: '새 게임 시작',
   again: '다시 하기',
   close: '닫기',
+  why: '만든 이유',
+  updates: '업데이트',
+  notYet: '아직 쓰지 않았어요.',
   win: '승리!',
   lose: '패배',
   wins: (who: string) => `${who} 승리`,
   noLives: (who: string) => `${who}의 목숨이 0이 됐어요.`,
   lives: (n: number) => `목숨 ${n}개`,
   board: '체스판',
-  cardBack: '증강',
+  cardBack: '우노',
   card: {
     num: (n: number) => `이동 ${n}번`,
     reverse: () => '보드 뒤집기',
@@ -107,7 +110,7 @@ const some = (n: number, one: string) => `${n} ${one}${n === 1 ? '' : 's'}`;
 const has = (who: string) => (who === 'You' ? 'You have' : `${who} has`);
 
 const en: Words = {
-  title: 'Augmented Chess',
+  title: 'Uno Chess',
   engine: { loading: 'Loading Stockfish', ready: 'Opponent: Stockfish 19. The rating is its own Elo setting for normal chess, so it may play differently here.', missing: 'Opponent: built-in AI (Stockfish did not load)' },
   you: 'You',
   ai: 'AI',
@@ -142,13 +145,16 @@ const en: Words = {
   newGame: 'Start new game',
   again: 'Play again',
   close: 'Close',
+  why: 'Why I made it',
+  updates: 'Updates',
+  notYet: 'Not written yet.',
   win: 'You win!',
   lose: 'You lose',
   wins: (who) => `${who} wins`,
   noLives: (who) => `${has(who)} no lives left.`,
   lives: (n) => (n === 1 ? '1 life' : `${n} lives`),
   board: 'Chessboard',
-  cardBack: 'AUG',
+  cardBack: 'UNO',
   card: {
     num: (n) => some(n, 'move'),
     reverse: () => 'Flip board',

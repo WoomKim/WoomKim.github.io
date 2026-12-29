@@ -1,4 +1,4 @@
-// 증강체스 (Augmented Chess): the turns, the cards, the input and the drawing.
+// Uno Chess: the turns, the cards, the input and the drawing.
 import {
   FILES, VAL, applyMove, buildDeck, findKing, genMoves, initialBoard, newContext, opp, pickKingHit, pickRevive,
   revivable, reviveSquares, simplePick, square, toFEN, uciToMove,

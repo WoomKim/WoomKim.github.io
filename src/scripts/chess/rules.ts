@@ -1,4 +1,4 @@
-// The rules of 증강체스 (Augmented Chess) v0.3, without anything about the screen.
+// The rules of Uno Chess, without anything about the screen.
 // There is no checkmate: a move onto the enemy king is a hit that costs a life.
 
 export type Color = 'w' | 'b';

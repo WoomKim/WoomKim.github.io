@@ -1,6 +1,7 @@
 // Starts a new post, or saves an article.
 //
 //   npm run new -- post "Notes on a paper"
+//   npm run new -- chess "New card: Swap"
 //   npm run new -- news https://example.com/article
 //   npm run new -- news https://example.com/article "My own title"
 
@@ -83,6 +84,15 @@ if (kind === 'post') {
     ],
     '\nWrite here.\n',
   );
+} else if (kind === 'chess') {
+  const title = rest.join(' ').trim() || stop('Add a title: npm run new -- chess "Title"');
+  const name = slug(title);
+  await save(
+    'uno-chess/updates',
+    name.startsWith('untitled') ? today : `${today}-${name}`,
+    [`title: ${JSON.stringify(title)}`, `date: ${today}`, 'draft: true # Delete this line to show it under the game'],
+    '\n- What changed.\n',
+  );
 } else if (kind === 'news') {
   const [link, ...words] = rest;
   if (!link || !URL.canParse(link) || !/^https?:$/.test(new URL(link).protocol)) stop('Add a link: npm run new -- news https://example.com/article');
@@ -103,5 +113,5 @@ if (kind === 'post') {
     '',
   );
 } else {
-  stop('Use one of these:\n  npm run new -- post "Title"\n  npm run new -- news https://example.com/article');
+  stop('Use one of these:\n  npm run new -- post "Title"\n  npm run new -- chess "Title"\n  npm run new -- news https://example.com/article');
 }

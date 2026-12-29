@@ -109,4 +109,15 @@ const shelf = defineCollection({
   }),
 });
 
-export const collections = { posts, news, papers, highlights, resume, shelf };
+// Uno Chess: why it was made, and what changed. Both show under the game.
+const chessAbout = defineCollection({
+  loader: glob({ base: './content/uno-chess', pattern: 'about.md' }),
+  schema: z.any(),
+});
+
+const chessUpdates = defineCollection({
+  loader: glob({ base: './content/uno-chess/updates', pattern: '**/*.md' }),
+  schema: z.object({ title: z.string().min(1), date: day, draft: z.boolean().default(false) }),
+});
+
+export const collections = { chessAbout, chessUpdates, posts, news, papers, highlights, resume, shelf };

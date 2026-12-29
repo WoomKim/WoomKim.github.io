@@ -1,4 +1,4 @@
-// Checks the rules of 증강체스.
+// Checks the rules of Uno Chess.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import * as rules from '../src/scripts/chess/rules.ts';

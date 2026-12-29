@@ -76,3 +76,11 @@ test('the news page has its calendar and a place to read from', () => {
   for (const part of ['sentence', 'calendar', 'sheet']) assert.ok(news.includes(`data-part="${part}"`), part);
   assert.ok(read('index.html').includes(`${base}/news/"`));
 });
+
+test('the game page has the story and the updates, without drafts', () => {
+  const page = read('chess/index.html');
+  assert.ok(page.includes('data-word="why"') && page.includes('data-word="updates"'));
+  const folder = path.resolve(import.meta.dirname, '../content/uno-chess/updates');
+  const shown = readdirSync(folder).filter((file) => file.endsWith('.md') && !/^draft:\s*true/m.test(readFileSync(path.join(folder, file), 'utf8').split('\n---')[0]));
+  assert.equal((page.match(/<time /g) ?? []).length, shown.length);
+});
