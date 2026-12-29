@@ -16,4 +16,7 @@ export default {
   // Posts and news may only use these topics. A typo stops the build,
   // so the list never splits into "LLM Security" and "LLM security".
   topics: ['LLM security', 'Anomaly detection', 'Competitions', 'Tools'],
+
+  // Where the morning job saves the daily news: index.json and one file for each day.
+  briefings: 'https://raw.githubusercontent.com/WoomKim/personal_assistant/main/docs/data',
 };

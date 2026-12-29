@@ -57,13 +57,11 @@ test('feeds list every post and news item', () => {
   assert.equal(count('rss.xml'), count('writing/rss.xml') + count('news/rss.xml'));
 });
 
-test('there is no projects page, and empty sections stay out of the menu', () => {
+test('there is no projects page, and empty writing stays out of the menu', () => {
   assert.ok(!pages.some((page) => page.startsWith('code/')));
   const home = read('index.html');
-  for (const part of ['writing', 'news']) {
-    const filled = readdirSync(path.join(dist, part), { withFileTypes: true }).some((entry) => entry.isDirectory());
-    if (!filled && !read(`${part}/index.html`).includes('data-entry')) assert.ok(!home.includes(`/${part}/"`), part);
-  }
+  const filled = readdirSync(path.join(dist, 'writing'), { withFileTypes: true }).some((entry) => entry.isDirectory());
+  if (!filled) assert.ok(!home.includes('/writing/"'));
 });
 
 test('drafts stay off the site', () => {
@@ -72,4 +70,11 @@ test('drafts stay off the site', () => {
     if (!file.endsWith('.md') || !/^draft:\s*true/m.test(readFileSync(path.join(folder, file), 'utf8').split('\n---')[0])) continue;
     assert.ok(!existsSync(path.join(dist, 'writing', file.slice(0, -3))), `${file} is a draft`);
   }
+});
+
+test('the news page has its calendar and a place to read from', () => {
+  const news = read('news/index.html');
+  assert.match(news, /data-brief="https:\/\/[^"]+"/);
+  for (const part of ['sentence', 'calendar', 'sheet']) assert.ok(news.includes(`data-part="${part}"`), part);
+  assert.ok(read('index.html').includes(`${base}/news/"`));
 });

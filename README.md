@@ -25,7 +25,8 @@ npm run dev
 | 논문 포스터와 수상 사진 | `content/images/` |
 | 이력서 | `content/resume.json` |
 | 글 | `content/writing/` |
-| 뉴스 | `content/news/` |
+| 직접 저장한 기사 | `content/news/` |
+| 매일 뉴스 달력 | `personal_assistant` 저장소의 `docs/data/`에서 바로 읽음 (주소는 `site.config.mjs`의 `briefings`) |
 | 첫 화면의 큰 문장 | `src/pages/index.astro` |
 
 이메일, GitHub, Google Scholar는 비워 두면 사이트에 나오지 않습니다.

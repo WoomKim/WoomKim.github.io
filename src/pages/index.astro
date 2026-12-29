@@ -10,7 +10,7 @@ const papers = groups.flatMap((group) => group.items).slice(0, 3);
 const highlights = (await getCollection('highlights')).sort((a, b) => b.data.date.localeCompare(a.data.date));
 const joined = new Intl.ListFormat('en').formatToParts(site.interests);
 
-// These two show up by themselves once there is a post or a saved article.
+// These show up by themselves once there is a post or a saved article.
 const lists = [
   {
     name: 'Writing',
@@ -18,7 +18,7 @@ const lists = [
     rows: posts.slice(0, 3).map((p) => ({ date: p.data.date, text: p.data.title, href: url(`/writing/${p.id}/`) })),
   },
   {
-    name: 'News',
+    name: 'Saved articles',
     href: url('/news/'),
     rows: news.slice(0, 3).map((n) => ({ date: n.data.date, text: n.data.title, href: newsHref(n) })),
   },
@@ -98,6 +98,11 @@ const lists = [
       </section>
     ))
   }
+
+  <section class="row">
+    <h2>News</h2>
+    <p class="interests"><a href={url('/news/')}>AI and security news</a>, gathered every morning and sorted by day.</p>
+  </section>
 
   <section class="row">
     <h2>Interests</h2>

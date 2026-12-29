@@ -1,5 +1,6 @@
 ---
 import Filters from '../../components/Filters.astro';
+import site from '../../../site.config.mjs';
 import Base from '../../layouts/Base.astro';
 import { byMonth, countTopics, fullDate, getNews, hasPage, hostName, newsHref } from '../../lib/site';
 
@@ -7,60 +8,73 @@ const news = await getNews();
 const kinds = [...new Set(news.map((item) => item.data.kind))];
 ---
 
-<Base title="News" section="news" description="Articles and papers worth a second look, with a note on what to check later.">
-  <h1 class="hidden-title">News</h1>
-  {news.length === 0 && <p>Nothing here yet.</p>}
-  <div hidden={news.length === 0} data-list="items" data-keep-url>
-    <Filters label="Search news" kinds={kinds} topics={countTopics(news)} only="To revisit" />
-    {
-      byMonth(news).map((month) => (
-        <section data-month>
-          <h2 class="group">{month.label}</h2>
-          {month.items.map((item) => (
-            <article
-              class="entry"
-              data-entry={`news/${item.id}`}
-              data-kind={item.data.kind}
-              data-topics={item.data.topics.join('|')}
-              data-revisit={item.data.revisit}
-            >
-              <div>
-                <h3>
-                  <a href={newsHref(item)}>{item.data.title}</a>
-                </h3>
-                <p class="meta">
-                  <span>{item.data.kind === 'Link' && item.data.source ? hostName(item.data.source) : item.data.kind}</span>
-                  <time datetime={item.data.date}>{fullDate(item.data.date)}</time>
-                  {item.data.auto && <b>Collected automatically</b>}
-                  {item.data.note && <span>{item.data.note}</span>}
-                  {hasPage(item) && item.data.kind === 'Link' && item.data.source && <a href={item.data.source}>Original</a>}
-                </p>
-              </div>
-              <div class="actions">
-                {item.data.revisit ? (
-                  <span class="when" data-due={item.data.revisit}>
-                    Look again {fullDate(item.data.revisit)}
-                  </span>
-                ) : (
-                  <button
-                    type="button"
-                    class="quiet"
-                    data-needs-js
-                    data-save={`news/${item.id}`}
-                    data-on="On the list"
-                    data-off="Revisit"
-                    aria-label={`Revisit ${item.data.title}`}
-                  >
-                    Revisit
-                  </button>
-                )}
-              </div>
-            </article>
-          ))}
-        </section>
-      ))
-    }
+<Base title="News" section="news" description="AI and security news, gathered every morning and sorted by day, in Korean and English.">
+  <div class="brief" data-brief={site.briefings}>
+    <h1 data-part="sentence">AI and security news, day by day.</h1>
+    <noscript><p>The calendar needs JavaScript.</p></noscript>
+    <section class="calendar" id="calendar" data-part="calendar" hidden></section>
+    <article class="sheet" data-part="sheet" hidden></article>
   </div>
+
+  {
+    news.length > 0 && (
+    <div data-list="items">
+        <Filters label="Search news" kinds={kinds} topics={countTopics(news)} only="To revisit" />
+        {
+          byMonth(news).map((month) => (
+            <section data-month>
+              <h2 class="group">{month.label}</h2>
+              {month.items.map((item) => (
+                <article
+                  class="entry"
+                  data-entry={`news/${item.id}`}
+                  data-kind={item.data.kind}
+                  data-topics={item.data.topics.join('|')}
+                  data-revisit={item.data.revisit}
+                >
+                  <div>
+                    <h3>
+                      <a href={newsHref(item)}>{item.data.title}</a>
+                    </h3>
+                    <p class="meta">
+                      <span>{item.data.kind === 'Link' && item.data.source ? hostName(item.data.source) : item.data.kind}</span>
+                      <time datetime={item.data.date}>{fullDate(item.data.date)}</time>
+                      {item.data.auto && <b>Collected automatically</b>}
+                      {item.data.note && <span>{item.data.note}</span>}
+                      {hasPage(item) && item.data.kind === 'Link' && item.data.source && <a href={item.data.source}>Original</a>}
+                    </p>
+                  </div>
+                  <div class="actions">
+                    {item.data.revisit ? (
+                      <span class="when" data-due={item.data.revisit}>
+                        Look again {fullDate(item.data.revisit)}
+                      </span>
+                    ) : (
+                      <button
+                        type="button"
+                        class="quiet"
+                        data-needs-js
+                        data-save={`news/${item.id}`}
+                        data-on="On the list"
+                        data-off="Revisit"
+                        aria-label={`Revisit ${item.data.title}`}
+                      >
+                        Revisit
+                      </button>
+                    )}
+                  </div>
+                </article>
+              ))}
+            </section>
+          ))
+        }
+      </div>
+    )
+  }
+
+  <script>
+    import '../../scripts/brief.ts';
+  </script>
 </Base>
 
 <style>
@@ -71,6 +85,240 @@ const kinds = [...new Set(news.map((item) => item.data.kind))];
 
   @media (max-width: 760px) {
     .entry {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
+
+<style is:global>
+  .brief h1 {
+    max-width: 17em;
+    padding: 14px 0 34px;
+    color: var(--ink);
+    font-size: clamp(32px, 4.6vw, 62px);
+    line-height: 1.24;
+    font-weight: 600;
+    letter-spacing: -0.034em;
+    text-wrap: balance;
+  }
+
+  .brief button {
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .brief .pick {
+    padding: 0;
+    color: var(--mint);
+    font: inherit;
+    letter-spacing: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 0.05em;
+    text-underline-offset: 0.16em;
+  }
+
+  .brief .sheet,
+  .brief .day {
+    --tone: var(--line);
+  }
+
+  .brief [data-tone='0'] { --tone: #ff9d8c; }
+  .brief [data-tone='1'] { --tone: #ffc27a; }
+  .brief [data-tone='2'] { --tone: #f4e07a; }
+  .brief [data-tone='3'] { --tone: #8effc9; }
+  .brief [data-tone='4'] { --tone: #93caff; }
+  .brief [data-tone='5'] { --tone: #c6adff; }
+  .brief [data-tone='6'] { --tone: #eab9d6; }
+
+  .calendar {
+    padding-bottom: 28px;
+  }
+
+  .calendar .month {
+    display: flex;
+    align-items: center;
+    padding-bottom: 6px;
+  }
+
+  .calendar .month h2 {
+    margin-right: auto;
+    color: var(--ink);
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .calendar .step {
+    width: 48px;
+    height: 48px;
+    color: var(--ink);
+    font-size: 22px;
+  }
+
+  .calendar .step:disabled {
+    color: var(--line);
+    cursor: default;
+  }
+
+  .calendar .days {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 5px;
+  }
+
+  .calendar .name {
+    padding: 4px 0 4px 10px;
+    color: var(--soft);
+    font-size: 15px;
+  }
+
+  .calendar .day {
+    display: block;
+    height: 68px;
+    padding: 6px 10px;
+    color: #666c78;
+    font-size: 26px;
+    line-height: 1.2;
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    text-align: left;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .calendar button.day {
+    background: var(--tone);
+    color: #0e0f12;
+  }
+
+  .calendar button.day:hover {
+    font-weight: 600;
+  }
+
+  .calendar button.day[aria-current] {
+    background: var(--ink);
+    font-weight: 700;
+  }
+
+  .brief .sheet {
+    margin: 0 calc(-1 * clamp(0px, 2vw, 28px));
+    padding: clamp(20px, 3vw, 40px);
+    background: var(--tone);
+    color: #0e0f12;
+    scroll-margin-top: 12px;
+  }
+
+  .brief .sheet :focus-visible {
+    outline-color: #0e0f12;
+  }
+
+  .sheet-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 6px 24px;
+  }
+
+  .sheet-head .number {
+    font-size: clamp(64px, 9vw, 124px);
+    line-height: 0.9;
+    font-weight: 400;
+    letter-spacing: -0.06em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sheet-head .about {
+    margin-right: auto;
+    line-height: 1.4;
+  }
+
+  .sheet-head .weekday {
+    font-size: 22px;
+    font-weight: 600;
+  }
+
+  .languages button {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 8px;
+  }
+
+  .languages button[aria-pressed='true'] {
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
+  }
+
+  .brief .note {
+    padding-top: 24px;
+  }
+
+  .stories {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr);
+    gap: 10px 32px;
+    padding-top: clamp(32px, 4vw, 52px);
+  }
+
+  .stories h2 {
+    font-size: 18px;
+    line-height: 1.7;
+    font-weight: 600;
+  }
+
+  .stories ol {
+    display: grid;
+    gap: 30px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .stories h3 {
+    max-width: 30em;
+    font-size: clamp(20px, 2vw, 26px);
+    line-height: 1.32;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    text-wrap: pretty;
+  }
+
+  .stories a {
+    color: inherit;
+  }
+
+  .stories li p {
+    max-width: 40em;
+    padding-top: 6px;
+  }
+
+  .stories li .from {
+    font-size: 16px;
+    color: #33353b;
+  }
+
+  @media (max-width: 760px) {
+    .calendar .days {
+      gap: 3px;
+    }
+
+    .calendar .day {
+      height: 50px;
+      padding: 4px 6px;
+      font-size: 20px;
+    }
+
+    .calendar .name {
+      padding-left: 6px;
+    }
+
+    .brief .sheet {
+      margin: 0 -22px;
+      padding: 24px 22px 32px;
+    }
+
+    .stories {
       grid-template-columns: minmax(0, 1fr);
     }
   }

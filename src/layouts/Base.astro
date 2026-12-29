@@ -15,10 +15,10 @@ interface Props {
 }
 
 const { title, description = site.description, section, home = false, article = false } = Astro.props;
-// Writing and news join the menu once there is something in them.
+// Writing joins the menu once there is a post. News is filled every morning.
 const hasWriting = (await getPosts()).length > 0;
 const hasNews = (await getNews()).length > 0;
-const empty = (section === 'writing' && !hasWriting) || (section === 'news' && !hasNews);
+const empty = section === 'writing' && !hasWriting;
 const fullTitle = title ? `${title} | ${site.name}` : site.name;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const here = (name: string) => (section === name ? 'page' : undefined);
@@ -57,8 +57,7 @@ const contacts = [
         <nav class="menu" aria-label="Main">
           <a href={url('/')}>{site.name}</a> does <a href={url('/research/')} aria-current={here('research')}>research</a>
           {hasWriting && <>, writes <a href={url('/writing/')} aria-current={here('writing')}>notes</a></>}
-          {hasNews && <>, keeps up with the <a href={url('/news/')} aria-current={here('news')}>news</a></>}
-          , and the path so far is in the <a href={url('/resume/')} aria-current={here('resume')}>résumé</a>.
+          {', '}keeps up with the <a href={url('/news/')} aria-current={here('news')}>news</a>, and the path so far is in the <a href={url('/resume/')} aria-current={here('resume')}>résumé</a>.
         </nav>
       )
     }
