@@ -1,0 +1,180 @@
+---
+// One project: the result first, then the article, then the log. A part with nothing in it is left out.
+import { render } from 'astro:content';
+import { Image } from 'astro:assets';
+import { fullDate, type getProjects } from '../lib/site';
+import Chess from './Chess.astro';
+
+interface Props {
+  item: Awaited<ReturnType<typeof getProjects>>[number];
+}
+
+const { project, log } = Astro.props.item;
+const { title, summary, topics, demo, image, imageAlt, link } = project.data;
+const Article = project.body?.trim() ? (await render(project)).Content : null;
+const entries = await Promise.all(log.map(async (entry) => ({ ...entry.data, Content: (await render(entry)).Content })));
+const parts = [
+  (demo || image || link) && { id: 'result', label: demo === 'chess' ? 'Play' : 'Result' },
+  Article && { id: 'article', label: 'Article' },
+  entries.length > 0 && { id: 'log', label: 'Log' },
+].filter((part) => !!part);
+---
+
+<header>
+  <h1>{title}</h1>
+  {parts.length > 1 && (
+    <nav aria-label="On this page">
+      {parts.map(({ id, label }) => <a href={`#${id}`}>{label}</a>)}
+    </nav>
+  )}
+</header>
+<p class="summary">{summary}{topics.length > 0 && ` ${topics.join(', ')}.`}</p>
+
+{(demo || image || link) && (
+  <section id="result" class="result">
+    {demo === 'chess' && <Chess />}
+    {image && <Image src={image} alt={imageAlt} widths={[640, 1104]} sizes="(max-width: 760px) 100vw, 1104px" />}
+    {link && (
+      <p>
+        <a class="go" href={link.href}>{link.label}</a>
+      </p>
+    )}
+  </section>
+)}
+
+{Article && (
+  <section id="article" class="part">
+    <h2>Article</h2>
+    <div class="prose"><Article /></div>
+  </section>
+)}
+
+{entries.length > 0 && (
+  <section id="log" class="part">
+    <h2>Log</h2>
+    <ol>
+      {entries.map(({ title, date, Content }) => (
+        <li>
+          <time datetime={date}>{fullDate(date)}</time>
+          <h3>{title}</h3>
+          <div class="prose small"><Content /></div>
+        </li>
+      ))}
+    </ol>
+  </section>
+)}
+
+<style>
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 28px;
+  }
+
+  h1 {
+    color: var(--ink);
+    font-size: clamp(30px, 3.6vw, 46px);
+    line-height: 1.25;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+
+  nav {
+    display: flex;
+    gap: 24px;
+  }
+
+  nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--mint);
+    font-weight: 500;
+  }
+
+  .summary {
+    max-width: 40em;
+    color: var(--soft);
+  }
+
+  section {
+    scroll-margin-top: 16px;
+  }
+
+  .result {
+    padding: 14px 0 48px;
+  }
+
+  .result img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+  }
+
+  .go {
+    display: inline-block;
+    padding: 12px 0;
+    color: var(--mint);
+    font-size: 22px;
+    font-weight: 500;
+  }
+
+  .part {
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr);
+    gap: 14px 32px;
+    padding: 28px 0 44px;
+    border-top: 1px solid var(--line);
+  }
+
+  .part > h2 {
+    color: var(--mint);
+    font-size: 18px;
+    line-height: 1.6;
+    font-weight: 600;
+  }
+
+  .part .prose {
+    padding-top: 0;
+  }
+
+  ol {
+    display: grid;
+    gap: 34px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  h3 {
+    color: var(--ink);
+    font-size: 22px;
+    line-height: 1.35;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+
+  time {
+    font-size: 16px;
+  }
+
+  .part .small {
+    padding-top: 6px;
+    font-size: 18px;
+    line-height: 1.65;
+  }
+
+  @media (max-width: 760px) {
+    .result {
+      padding-bottom: 28px;
+    }
+
+    .part {
+      grid-template-columns: minmax(0, 1fr);
+      padding: 20px 0 34px;
+    }
+  }
+</style>

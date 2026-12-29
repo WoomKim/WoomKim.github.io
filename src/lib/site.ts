@@ -1,6 +1,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 
 export type Post = CollectionEntry<'posts'>;
+export type Project = CollectionEntry<'projects'>;
 export type News = CollectionEntry<'news'>;
 
 /** Adds the base path, so links also work at name.github.io/repo/. */
@@ -21,6 +22,18 @@ const newestFirst = (a: { id: string; data: { date: string } }, b: { id: string;
 
 export async function getPosts(): Promise<Post[]> {
   return (await getCollection('posts', ({ data }) => !data.draft)).sort(newestFirst);
+}
+
+/** Projects with their logs, the most recently changed first. */
+export async function getProjects() {
+  const logs = (await getCollection('logs', ({ data }) => !data.draft)).sort((a, b) => b.data.date.localeCompare(a.data.date) || b.id.localeCompare(a.id));
+  const projects = await getCollection('projects', ({ data }) => !data.draft);
+  return projects
+    .map((project) => {
+      const log = logs.filter((entry) => entry.id.startsWith(`${project.id}/`));
+      return { project, log, updated: log[0]?.data.date ?? project.data.date };
+    })
+    .sort((a, b) => b.updated.localeCompare(a.updated) || a.project.id.localeCompare(b.project.id));
 }
 
 export async function getNews(): Promise<News[]> {

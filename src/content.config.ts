@@ -19,17 +19,17 @@ const day = z.preprocess(
 
 const topics = z.array(z.enum(site.topics as [string, ...string[]])).default([]);
 
-// Side projects and study notes. They show on the page behind "computer science".
+// Study notes and other writing. They show on the page behind "computer science".
 const posts = defineCollection({
   loader: glob({ base: './content/computer-science', pattern: '**/*.md' }),
   schema: ({ image }) =>
     z.object({
       title: z.string().min(1),
       date: day,
-      kind: z.enum(['Side project', 'Study note', 'Paper note', 'Talk', 'Tutorial']),
+      kind: z.enum(['Study note', 'Paper note', 'Talk', 'Tutorial']),
       summary: z.string().min(1).max(300),
       topics,
-      // Where the project itself lives, such as its GitHub page.
+      // Something the post is about, such as a GitHub page.
       link: z.url().optional(),
       cover: image().optional(),
       coverAlt: z.string().default(''),
@@ -109,15 +109,28 @@ const shelf = defineCollection({
   }),
 });
 
-// Uno Chess: why it was made, and what changed. Both show under the game.
-const chessAbout = defineCollection({
-  loader: glob({ base: './content/uno-chess', pattern: 'about.md' }),
-  schema: z.any(),
+// Projects on the page behind "computer science". Each has a result, an article and, if it keeps changing, a log.
+// The text of index.md is the article. The files in log/ are the log.
+const projects = defineCollection({
+  loader: glob({ base: './content/projects', pattern: '*/index.md' }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string().min(1),
+      date: day,
+      summary: z.string().min(1).max(300),
+      topics,
+      // The result: something that runs on the page, a picture, or a link. Any of them can be left out.
+      demo: z.enum(['chess']).optional(),
+      image: image().optional(),
+      imageAlt: z.string().default(''),
+      link: z.object({ label: z.string().min(1), href: z.url() }).optional(),
+      draft: z.boolean().default(false),
+    }),
 });
 
-const chessUpdates = defineCollection({
-  loader: glob({ base: './content/uno-chess/updates', pattern: '**/*.md' }),
+const logs = defineCollection({
+  loader: glob({ base: './content/projects', pattern: '*/log/*.md' }),
   schema: z.object({ title: z.string().min(1), date: day, draft: z.boolean().default(false) }),
 });
 
-export const collections = { chessAbout, chessUpdates, posts, news, papers, highlights, resume, shelf };
+export const collections = { projects, logs, posts, news, papers, highlights, resume, shelf };

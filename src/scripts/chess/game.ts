@@ -632,7 +632,7 @@ if (box) {
     const t = w();
     box!.lang = lang;
     box!.querySelectorAll<HTMLElement>('[data-word]').forEach((el) => {
-      el.textContent = t[el.dataset.word as 'title'];
+      el.textContent = t[el.dataset.word as 'close'];
     });
     boardEl.setAttribute('aria-label', t.board);
     part('rules').replaceChildren(...t.ruleList.map((rule) => make('li', '', rule)));

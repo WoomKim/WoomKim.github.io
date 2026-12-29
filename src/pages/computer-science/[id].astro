@@ -1,203 +1,31 @@
 ---
-import { getEntry, render } from 'astro:content';
-import { Image } from 'astro:assets';
+import type { ComponentProps } from 'astro/types';
+import '../../styles/prose.css';
+import PostPage from '../../components/Post.astro';
+import ProjectPage from '../../components/Project.astro';
 import Base from '../../layouts/Base.astro';
-import { fullDate, getPosts, hostName, minutes, similarPosts, url, type Post } from '../../lib/site';
+import { getPosts, getProjects, similarPosts } from '../../lib/site';
 
 export async function getStaticPaths() {
-  const posts = await getPosts();
-  return posts.map((post) => ({ params: { id: post.id }, props: { post, similar: similarPosts(post, posts) } }));
+  const [posts, projects] = await Promise.all([getPosts(), getProjects()]);
+  const clash = posts.find((post) => projects.some(({ project }) => project.id === post.id));
+  if (clash) throw new Error(`A project and a post are both called "${clash.id}". Rename one of them.`);
+  return [
+    ...posts.map((post) => ({ params: { id: post.id }, props: { post, similar: similarPosts(post, posts) } })),
+    ...projects.map((item) => ({ params: { id: item.project.id }, props: { item } })),
+  ];
 }
 
 interface Props {
-  post: Post;
-  similar: Post[];
+  post?: ComponentProps<typeof PostPage>['post'];
+  similar?: ComponentProps<typeof PostPage>['similar'];
+  item?: ComponentProps<typeof ProjectPage>['item'];
 }
 
-const { post, similar } = Astro.props;
-const { Content } = await render(post);
-const paper = post.data.paper && (await getEntry(post.data.paper));
+const { post, similar = [], item } = Astro.props;
+const { title, summary } = (item?.project ?? post!).data;
 ---
 
-<Base title={post.data.title} description={post.data.summary} section="computer-science" article>
-  <article>
-    <p class="meta">
-      <b>{post.data.kind}</b>
-      <time datetime={post.data.date}>{fullDate(post.data.date)}</time>
-      <span>{minutes(post.body)} min</span>
-      {
-        post.data.topics.map((topic) => (
-          <a href={url(`/computer-science/?topic=${encodeURIComponent(topic)}`)}>{topic}</a>
-        ))
-      }
-    </p>
-    <h1>{post.data.title}</h1>
-    {
-      post.data.link && (
-        <div class="actions">
-          <a class="go" href={post.data.link}>See it at {hostName(post.data.link)}</a>
-        </div>
-      )
-    }
-    <div class="actions" data-needs-js>
-      <button type="button" class="quiet" data-save={`computer-science/${post.id}`} data-on="Saved" data-off="Save">Save</button>
-      <button type="button" class="quiet" data-copy="">Copy link</button>
-    </div>
-    {post.data.cover && <Image class="cover" src={post.data.cover} alt={post.data.coverAlt} widths={[640, 1104]} sizes="(max-width: 760px) 100vw, 1104px" />}
-    <div class="prose"><Content /></div>
-    {
-      (paper || similar.length > 0) && (
-        <p class="links">
-          {paper && (
-            <>
-              This came out of <a href={url(`/research/#${paper.id}`)}>{paper.data.title}</a>.{' '}
-            </>
-          )}
-          {similar.length > 0 && (
-            <>
-              You might read{' '}
-              {similar.map((other, i) => (
-                <>
-                  {i > 0 && ' or '}
-                  <a href={url(`/computer-science/${other.id}/`)}>{other.data.title}</a>
-                </>
-              ))}{' '}
-              next.
-            </>
-          )}
-        </p>
-      )
-    }
-  </article>
+<Base title={title} description={summary} section="computer-science" article>
+  {item ? <ProjectPage item={item} /> : <PostPage post={post!} similar={similar} />}
 </Base>
-
-<style>
-  h1 {
-    max-width: 17em;
-    margin: 12px 0 10px;
-    color: var(--ink);
-    font-size: clamp(34px, 4.8vw, 62px);
-    line-height: 1.16;
-    font-weight: 600;
-    letter-spacing: -0.035em;
-    text-wrap: balance;
-  }
-
-  .cover {
-    display: block;
-    width: 100%;
-    height: auto;
-    margin-top: 22px;
-  }
-
-  .links {
-    max-width: 40em;
-    margin-top: 44px;
-    padding-top: 20px;
-    border-top: 1px solid var(--line);
-    font-size: 21px;
-    line-height: 1.65;
-  }
-
-  .links a {
-    font-weight: 500;
-  }
-
-  /* The body stays quiet. Whatever you mark as bold in Markdown lights up. */
-  .prose {
-    max-width: 40em;
-    padding-top: 30px;
-    color: #9da3af;
-    font-size: 20px;
-    line-height: 1.75;
-  }
-
-  .prose :global(:is(p, ul, ol, pre, blockquote, table, figure)) {
-    margin: 0 0 24px;
-  }
-
-  .prose :global(strong) {
-    color: var(--ink);
-    font-weight: 500;
-  }
-
-  .prose :global(:is(h2, h3)) {
-    margin: 40px 0 10px;
-    color: var(--ink);
-    font-size: 28px;
-    line-height: 1.3;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-  }
-
-  .prose :global(h3) {
-    font-size: 22px;
-  }
-
-  .prose :global(a) {
-    color: var(--mint);
-    text-decoration: underline;
-    text-underline-offset: 0.18em;
-    text-decoration-thickness: 1px;
-  }
-
-  .prose :global(:is(ul, ol)) {
-    padding-left: 1.3em;
-    list-style: revert;
-  }
-
-  .prose :global(blockquote) {
-    color: var(--ink);
-    font-size: 24px;
-    line-height: 1.5;
-  }
-
-  .prose :global(img) {
-    max-width: 100%;
-    height: auto;
-  }
-
-  .prose :global(pre) {
-    padding: 18px 20px;
-    overflow-x: auto;
-    font-size: 16px;
-    line-height: 1.6;
-    border-radius: 6px;
-  }
-
-  .prose :global(:not(pre) > code) {
-    padding: 1px 6px;
-    border-radius: 4px;
-    background: var(--panel);
-    color: var(--ink);
-    font-size: 0.88em;
-  }
-
-  .prose :global(table) {
-    display: block;
-    overflow-x: auto;
-    border-collapse: collapse;
-    font-size: 17px;
-  }
-
-  .prose :global(:is(th, td)) {
-    padding: 8px 18px 8px 0;
-    border-bottom: 1px solid var(--line);
-    text-align: left;
-  }
-
-  .prose :global(th) {
-    color: var(--ink);
-    font-weight: 500;
-  }
-
-  @media (max-width: 760px) {
-    .prose {
-      font-size: 18px;
-    }
-
-    .links {
-      font-size: 19px;
-    }
-  }
-</style>

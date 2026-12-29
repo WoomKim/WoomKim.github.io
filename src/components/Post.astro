@@ -1,0 +1,104 @@
+---
+// One study note, on its own page.
+import { getEntry, render } from 'astro:content';
+import { Image } from 'astro:assets';
+import { fullDate, hostName, minutes, url, type Post } from '../lib/site';
+
+interface Props {
+  post: Post;
+  similar: Post[];
+}
+
+const { post, similar } = Astro.props;
+const { Content } = await render(post);
+const paper = post.data.paper && (await getEntry(post.data.paper));
+---
+
+<article>
+  <p class="meta">
+    <b>{post.data.kind}</b>
+    <time datetime={post.data.date}>{fullDate(post.data.date)}</time>
+    <span>{minutes(post.body)} min</span>
+    {
+      post.data.topics.map((topic) => (
+        <a href={url(`/computer-science/?topic=${encodeURIComponent(topic)}`)}>{topic}</a>
+      ))
+    }
+  </p>
+  <h1>{post.data.title}</h1>
+  {
+    post.data.link && (
+      <div class="actions">
+        <a class="go" href={post.data.link}>See it at {hostName(post.data.link)}</a>
+      </div>
+    )
+  }
+  <div class="actions" data-needs-js>
+    <button type="button" class="quiet" data-save={`computer-science/${post.id}`} data-on="Saved" data-off="Save">Save</button>
+    <button type="button" class="quiet" data-copy="">Copy link</button>
+  </div>
+  {post.data.cover && <Image class="cover" src={post.data.cover} alt={post.data.coverAlt} widths={[640, 1104]} sizes="(max-width: 760px) 100vw, 1104px" />}
+  <div class="prose"><Content /></div>
+  {
+    (paper || similar.length > 0) && (
+      <p class="links">
+        {paper && (
+          <>
+            This came out of <a href={url(`/research/#${paper.id}`)}>{paper.data.title}</a>.{' '}
+          </>
+        )}
+        {similar.length > 0 && (
+          <>
+            You might read{' '}
+            {similar.map((other, i) => (
+              <>
+                {i > 0 && ' or '}
+                <a href={url(`/computer-science/${other.id}/`)}>{other.data.title}</a>
+              </>
+            ))}{' '}
+            next.
+          </>
+        )}
+      </p>
+    )
+  }
+</article>
+
+<style>
+  h1 {
+    max-width: 17em;
+    margin: 12px 0 10px;
+    color: var(--ink);
+    font-size: clamp(34px, 4.8vw, 62px);
+    line-height: 1.16;
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  .cover {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: 22px;
+  }
+
+  .links {
+    max-width: 40em;
+    margin-top: 44px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-size: 21px;
+    line-height: 1.65;
+  }
+
+  .links a {
+    font-weight: 500;
+  }
+
+  @media (max-width: 760px) {
+    .links {
+      font-size: 19px;
+    }
+  }
+</style>

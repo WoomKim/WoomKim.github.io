@@ -1,119 +1,18 @@
 ---
-// Uno Chess. The rules are in src/scripts/chess/rules.ts and the text is in words.ts.
-import { getCollection, getEntry, render } from 'astro:content';
-import '../styles/chess.css';
-import Base from '../layouts/Base.astro';
-import { fullDate, url } from '../lib/site';
-import { ELOS } from '../scripts/chess/stockfish';
+// The game used to be here. Old links go on to the project.
+import { url } from '../lib/site';
 
-// The story of the game: content/uno-chess/
-const about = await getEntry('chessAbout', 'about');
-const About = about?.body?.trim() ? (await render(about)).Content : null;
-const updates = await Promise.all(
-  (await getCollection('chessUpdates', ({ data }) => !data.draft))
-    .sort((a, b) => b.data.date.localeCompare(a.data.date) || b.id.localeCompare(a.id))
-    .map(async (entry) => ({ ...entry.data, Content: (await render(entry)).Content })),
-);
+const target = url('/computer-science/uno-chess/');
 ---
 
-<Base title="Uno Chess" section="computer-science" description="Chess with a deck of cards: each card decides how many moves you get, and each player has three lives. Play against the computer or a friend.">
-  <noscript><p>This game needs JavaScript.</p></noscript>
-  <div class="chess" data-chess data-engine={url('/stockfish/stockfish-19-lite-single.js')} data-needs-js>
-    <header>
-      <h1 data-word="title">Uno Chess</h1>
-      <div class="langs">
-        <button type="button" lang="ko" data-language="ko">한국어</button>
-        <button type="button" lang="en" data-language="en">English</button>
-      </div>
-    </header>
-
-    <div class="play">
-      <div class="player" data-part="theirs"></div>
-      <div class="board" data-part="board" role="group">
-        <svg data-part="arrows" viewBox="0 0 800 800" aria-hidden="true"></svg>
-      </div>
-      <div class="player" data-part="mine"></div>
-    </div>
-
-    <div class="aside">
-      <section class="hand">
-        <div class="slot">
-          <div class="card" data-part="card">
-            <div class="face back"><b data-word="cardBack"></b></div>
-            <div class="face front" data-part="front"></div>
-          </div>
-        </div>
-        <div>
-          <p class="status" data-part="status" role="status"></p>
-          <p class="left" data-part="left"></p>
-          <div class="choices" data-part="choices"></div>
-          <p class="meta" data-part="meta"></p>
-        </div>
-      </section>
-
-      <details>
-        <summary data-word="rules"></summary>
-        <ol class="rules" data-part="rules"></ol>
-      </details>
-      <details>
-        <summary data-word="settings"></summary>
-        <div class="settings">
-          <label for="chess-mode" data-word="mode"></label>
-          <select id="chess-mode" data-part="mode">
-            <option value="ai" data-word="modeAi"></option>
-            <option value="local" data-word="modeLocal"></option>
-          </select>
-          <label for="chess-side" data-word="mySide"></label>
-          <select id="chess-side" data-part="side">
-            <option value="w" data-word="sideW"></option>
-            <option value="b" data-word="sideB"></option>
-          </select>
-          <label for="chess-level" data-word="level"></label>
-          <select id="chess-level" data-part="level">
-            {ELOS.map((elo) => <option value={elo} selected={elo === 1500}>{elo}</option>)}
-          </select>
-          <button type="button" class="btn" data-part="new" data-word="newGame"></button>
-          <p class="engine" data-part="engine"></p>
-        </div>
-      </details>
-      <details open>
-        <summary data-word="log"></summary>
-        <ul class="log" data-part="log"></ul>
-      </details>
-    </div>
-
-    <div class="notes">
-      <section>
-        <h2 data-word="why">Why I made it</h2>
-        <div class="text">{About ? <About /> : <p data-word="notYet">Not written yet.</p>}</div>
-      </section>
-      <section>
-        <h2 data-word="updates">Updates</h2>
-        <div class="text">
-          {
-            updates.map(({ title, date, Content }) => (
-              <article>
-                <time datetime={date}>{fullDate(date)}</time>
-                <h3>{title}</h3>
-                <Content />
-              </article>
-            ))
-          }
-        </div>
-      </section>
-    </div>
-
-    <dialog class="egg" data-part="result" aria-labelledby="chess-result">
-      <div class="top">
-        <h2 id="chess-result" data-part="result-title"></h2>
-        <button type="button" data-close data-part="close" data-word="close"></button>
-      </div>
-      <p data-part="result-text"></p>
-      <button type="button" class="go" data-part="again" data-word="again"></button>
-    </dialog>
-  </div>
-</Base>
-
-<script>
-  import '../scripts/chess/game.ts';
-</script>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Uno Chess</title>
+    <meta name="robots" content="noindex" />
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <link rel="canonical" href={new URL(target, Astro.site)} />
+  </head>
+  <body><a href={target}>Uno Chess</a></body>
+</html>

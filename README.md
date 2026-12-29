@@ -15,7 +15,7 @@ npm run dev
 
 ## 무엇이 어디에 있나
 
-첫 화면의 computer science를 누르면 Uno Chess와 사이드 프로젝트, 공부 기록이 보입니다. 글은 아직 없고, 하나라도 넣으면 첫 화면에도 최근 글이 나타납니다.
+첫 화면의 computer science를 누르면 프로젝트와 공부 기록이 보입니다. 공부 기록은 아직 없고, 하나라도 넣으면 첫 화면에도 최근 글이 나타납니다.
 
 | 바꿀 내용 | 파일 |
 | --- | --- |
@@ -24,14 +24,13 @@ npm run dev
 | 첫 화면의 Highlights | `content/highlights.json` |
 | 논문 포스터와 수상 사진 | `content/images/` |
 | 이력서 | `content/resume.json` |
-| 사이드 프로젝트와 공부 기록 | `content/computer-science/` |
+| 공부 기록 | `content/computer-science/` |
 | 직접 저장한 기사 | `content/news/` |
 | 매일 뉴스 달력 | `personal_assistant` 저장소의 `docs/data/`에서 바로 읽음 (주소는 `site.config.mjs`의 `briefings`) |
 | 숨은 책장 (맨 아래 이름을 누르면 열림) | `content/shelf.json` |
 | 숨은 게임 (Interests의 AI security를 누르면 열림) | `src/scripts/game.ts` |
-| Uno Chess를 만든 이유 | `content/uno-chess/about.md` |
-| Uno Chess 업데이트 기록 | `content/uno-chess/updates/` |
-| Uno Chess 게임 (`/chess/`) | 규칙은 `src/scripts/chess/rules.ts`, 문구는 `src/scripts/chess/words.ts`, 상대 엔진은 `public/stockfish/` (스톡피시 19, GPL-3.0) |
+| 프로젝트 (결과물, Article, Log) | `content/projects/프로젝트이름/` |
+| Uno Chess 게임 | 규칙은 `src/scripts/chess/rules.ts`, 문구는 `src/scripts/chess/words.ts`, 상대 엔진은 `public/stockfish/` (스톡피시 19, GPL-3.0) |
 | 첫 화면의 큰 문장 | `src/pages/index.astro` |
 
 이메일, GitHub, LinkedIn, Google Scholar는 비워 두면 사이트에 나오지 않습니다.
@@ -56,7 +55,7 @@ npm run new -- news https://example.com/article "기사 제목"
 
 `---` 아래에 내용을 쓰면 그 기사에 따로 페이지가 생깁니다. 비워 두면 제목이 원문으로 바로 연결됩니다.
 
-## 사이드 프로젝트와 공부 기록 쓰기
+## 공부 기록 쓰기
 
 ```bash
 npm run new -- post "제목"
@@ -64,8 +63,8 @@ npm run new -- post "제목"
 
 `content/computer-science/`에 초안이 생깁니다. 다 쓰고 나서 `draft: true` 줄을 지워야 사이트에 올라갑니다.
 
-- `link`: 프로젝트의 GitHub 주소 (선택)
-- `kind`: `Side project`, `Study note`, `Paper note`, `Talk`, `Tutorial` 중 하나
+- `link`: 관련 주소 (선택)
+- `kind`: `Study note`, `Paper note`, `Talk`, `Tutorial` 중 하나
 - `topics`: `site.config.mjs`의 주제 목록에 있는 것만
 - `paper`: 논문의 `id`. 적어 두면 글과 연구 페이지가 서로 연결됩니다.
 - `cover`: 대표 이미지. 글 파일 옆에 이미지를 두고 `./image.png`처럼 적습니다.
@@ -74,13 +73,23 @@ npm run new -- post "제목"
 
 논문 PDF는 `public/papers/`에 넣고, `papers.json`에 `"pdf": "/papers/파일이름.pdf"`라고 적습니다.
 
-## Uno Chess 기록 쓰기
+## 프로젝트 올리기
 
 ```bash
-npm run new -- chess "제목"
+npm run new -- project "제목"
 ```
 
-`content/uno-chess/updates/`에 오늘 날짜로 초안이 생깁니다. 다 쓰고 나서 `draft: true` 줄을 지우면 게임 아래의 Updates에 최신순으로 나옵니다. 만든 이유는 `content/uno-chess/about.md`의 두 번째 `---` 아래에 씁니다. 비워 두면 아직 쓰지 않았다고 나옵니다.
+`content/projects/`에 폴더와 `index.md`가 생깁니다. 페이지는 결과물, Article, Log 순서로 나오고, 비어 있는 부분은 나오지 않습니다.
+
+- 결과물: `link`(주소)나 `image`(그림)를 적습니다. Uno Chess처럼 페이지에서 바로 돌아가는 것은 `demo`를 쓰는데, 새로 만들려면 `src/components/Project.astro`에 연결해야 합니다.
+- Article: `index.md`의 두 번째 `---` 아래에 씁니다.
+- Log: 계속 바뀌는 프로젝트에만 씁니다. 아래처럼 하나씩 추가하면 최신순으로 쌓입니다.
+
+```bash
+npm run new -- log uno-chess "제목"
+```
+
+프로젝트도 로그도 다 쓰고 나서 `draft: true` 줄을 지워야 사이트에 나옵니다.
 
 ## 올리기 전에 확인하기
 

@@ -1,7 +1,8 @@
 // Starts a new post, or saves an article.
 //
 //   npm run new -- post "Notes on a paper"
-//   npm run new -- chess "New card: Swap"
+//   npm run new -- project "Uno Chess"
+//   npm run new -- log uno-chess "New card: Swap"
 //   npm run new -- news https://example.com/article
 //   npm run new -- news https://example.com/article "My own title"
 
@@ -76,21 +77,43 @@ if (kind === 'post') {
     [
       `title: ${JSON.stringify(title)}`,
       `date: ${today}`,
-      'kind: Study note # Side project, Study note, Paper note, Talk or Tutorial',
+      'kind: Study note # Study note, Paper note, Talk or Tutorial',
       'summary: One or two sentences.',
       'topics: []',
-      '# link: https://github.com/WoomKim/project # Remove the first # to link the project itself',
+      '# link: https://github.com/WoomKim/project # Remove the first # to add a link',
       'draft: true # Delete this line to put the post on the site',
     ],
     '\nWrite here.\n',
   );
-} else if (kind === 'chess') {
-  const title = rest.join(' ').trim() || stop('Add a title: npm run new -- chess "Title"');
+} else if (kind === 'project') {
+  const title = rest.join(' ').trim() || stop('Add a title: npm run new -- project "Title"');
+  const id = slug(title);
+  if (existsSync(path.join(root, 'content/projects', id))) stop(`content/projects/${id} is already there.`);
+  await save(
+    `projects/${id}`,
+    'index',
+    [
+      `title: ${JSON.stringify(title)}`,
+      `date: ${today}`,
+      'summary: One or two sentences.',
+      'topics: []',
+      '# link: { label: See it on GitHub, href: "https://github.com/WoomKim/project" } # The result as a link',
+      '# image: ./result.png # The result as a picture, next to this file',
+      '# imageAlt: What the picture shows',
+      'draft: true # Delete this line to put the project on the site',
+    ],
+    '\nWrite the article here.\n',
+  );
+} else if (kind === 'log') {
+  const [id, ...words] = rest;
+  const title = words.join(' ').trim();
+  if (!id || !title) stop('Add a project and a title: npm run new -- log uno-chess "Title"');
+  if (!existsSync(path.join(root, 'content/projects', id, 'index.md'))) stop(`There is no content/projects/${id}/index.md`);
   const name = slug(title);
   await save(
-    'uno-chess/updates',
+    `projects/${id}/log`,
     name.startsWith('untitled') ? today : `${today}-${name}`,
-    [`title: ${JSON.stringify(title)}`, `date: ${today}`, 'draft: true # Delete this line to show it under the game'],
+    [`title: ${JSON.stringify(title)}`, `date: ${today}`, 'draft: true # Delete this line to show it in the log'],
     '\n- What changed.\n',
   );
 } else if (kind === 'news') {
@@ -113,5 +136,5 @@ if (kind === 'post') {
     '',
   );
 } else {
-  stop('Use one of these:\n  npm run new -- post "Title"\n  npm run new -- chess "Title"\n  npm run new -- news https://example.com/article');
+  stop('Use one of these:\n  npm run new -- post "Title"\n  npm run new -- project "Title"\n  npm run new -- log uno-chess "Title"\n  npm run new -- news https://example.com/article');
 }

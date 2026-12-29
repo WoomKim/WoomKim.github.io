@@ -1,27 +1,36 @@
 ---
 import Filters from '../../components/Filters.astro';
 import Base from '../../layouts/Base.astro';
-import { byMonth, countTopics, fullDate, getPosts, minutes, url } from '../../lib/site';
+import { byMonth, countTopics, fullDate, getPosts, getProjects, minutes, url } from '../../lib/site';
 
-const posts = await getPosts();
+const [projects, posts] = await Promise.all([getProjects(), getPosts()]);
 const kinds = [...new Set(posts.map((post) => post.data.kind))];
 ---
 
-<Base title="Computer science" section="computer-science" description="Side projects and study notes by Woomin Kim.">
+<Base title="Computer science" section="computer-science" description="Projects and study notes by Woomin Kim.">
   <h1 class="hidden-title">Computer science</h1>
-  <article class="entry">
-    <div>
-      <h2>
-        <a href={url('/chess/')}>Uno Chess</a>
-      </h2>
-      <p class="meta">
-        <span>Side project</span>
-        <span>Chess with a deck of cards. Play it here.</span>
-      </p>
-    </div>
-  </article>
+  {
+    projects.map(({ project, log, updated }) => (
+      <article class="entry">
+        <div>
+          <h2>
+            <a href={url(`/computer-science/${project.id}/`)}>{project.data.title}</a>
+          </h2>
+          <p class="about">{project.data.summary}</p>
+          <p class="meta">
+            <span>Project</span>
+            <span>
+              {log.length > 0 && 'Updated '}
+              <time datetime={updated}>{fullDate(updated)}</time>
+            </span>
+            {project.data.topics.length > 0 && <span>{project.data.topics.join(', ')}</span>}
+          </p>
+        </div>
+      </article>
+    ))
+  }
   <div hidden={posts.length === 0} data-list="posts" data-index={url('/search.json')} data-keep-url>
-    <Filters label="Search projects and notes" kinds={kinds} topics={countTopics(posts)} only="Saved" />
+    <Filters label="Search notes" kinds={kinds} topics={countTopics(posts)} only="Saved" />
     {
       byMonth(posts).map((month) => (
         <section data-month>
@@ -51,3 +60,11 @@ const kinds = [...new Set(posts.map((post) => post.data.kind))];
     }
   </div>
 </Base>
+
+<style>
+  .about {
+    max-width: 36em;
+    padding: 4px 0 2px;
+    color: var(--soft);
+  }
+</style>

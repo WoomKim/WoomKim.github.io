@@ -77,10 +77,24 @@ test('the news page has its calendar and a place to read from', () => {
   assert.ok(read('index.html').includes(`${base}/news/"`));
 });
 
-test('the game page has the story and the updates, without drafts', () => {
-  const page = read('chess/index.html');
-  assert.ok(page.includes('data-word="why"') && page.includes('data-word="updates"'));
-  const folder = path.resolve(import.meta.dirname, '../content/uno-chess/updates');
-  const shown = readdirSync(folder).filter((file) => file.endsWith('.md') && !/^draft:\s*true/m.test(readFileSync(path.join(folder, file), 'utf8').split('\n---')[0]));
-  assert.equal((page.match(/<time /g) ?? []).length, shown.length);
+test('every project shows its result, article and log, without drafts', () => {
+  const folder = path.resolve(import.meta.dirname, '../content/projects');
+  const isDraft = (file) => /^draft:\s*true/m.test(readFileSync(file, 'utf8').split('\n---')[0]);
+  for (const id of readdirSync(folder)) {
+    const page = `computer-science/${id}/index.html`;
+    if (isDraft(path.join(folder, id, 'index.md'))) {
+      assert.ok(!pages.includes(page), `${id} is a draft`);
+      continue;
+    }
+    assert.ok(read('computer-science/index.html').includes(`${base}/computer-science/${id}/"`), `${id} is not in the list`);
+    const log = path.join(folder, id, 'log');
+    const shown = existsSync(log) ? readdirSync(log).filter((file) => file.endsWith('.md') && !isDraft(path.join(log, file))) : [];
+    const part = read(page).match(/<section id="log"[\s\S]*?<\/section>/)?.[0] ?? '';
+    assert.equal((part.match(/<time /g) ?? []).length, shown.length, `${id} log`);
+  }
+});
+
+test('the game is on its project page, and the old address leads there', () => {
+  assert.match(read('computer-science/uno-chess/index.html'), /data-chess/);
+  assert.match(read('chess/index.html'), /url=[^"]*\/computer-science\/uno-chess\//);
 });
